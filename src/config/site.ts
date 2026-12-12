@@ -1,0 +1,26 @@
+/**
+ * Global site configuration. Values marked `env` come from `.env` files
+ * (see `.env.example`) so they can differ between local and production.
+ */
+const env = import.meta.env;
+
+export const site = {
+  name: 'Companhia Ulemba',
+  /** Public URL without trailing slash, e.g. https://www.example.co.mz (env: VITE_SITE_URL). */
+  url: (env.VITE_SITE_URL ?? '').replace(/\/$/, ''),
+  /** Social preview image in /public. */
+  ogImage: '/og-image.png',
+  logo: '/logos/logo.png',
+  logoMark: '/logos/logo-mark.webp',
+  /**
+   * Draft (unconfirmed) content is visible in development, or in a build made
+   * with VITE_SHOW_DRAFTS=true for client review. Never enable it in production.
+   */
+  showDrafts: env.DEV || env.VITE_SHOW_DRAFTS === 'true',
+  /**
+   * Form submission endpoint (env: VITE_CONTACT_FORM_ENDPOINT). Any service
+   * that accepts a JSON POST works — e.g. Formspree (https://formspree.io/f/xxxx).
+   * When empty, the form shows a "pending configuration" notice and does not submit.
+   */
+  contactFormEndpoint: env.VITE_CONTACT_FORM_ENDPOINT ?? '',
+} as const;

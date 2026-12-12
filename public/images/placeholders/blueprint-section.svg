@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="Placeholder">
+  <defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#d4935a" stroke-opacity=".08"/>
+    </pattern>
+    <pattern id="G" width="200" height="200" patternUnits="userSpaceOnUse">
+      <path d="M200 0H0V200" fill="none" stroke="#d4935a" stroke-opacity=".16"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="1000" fill="#131316"/>
+  <rect width="1600" height="1000" fill="url(#g)"/>
+  <rect width="1600" height="1000" fill="url(#G)"/>
+  <g fill="none" stroke="#d4935a" stroke-width="2">
+    <path d="M300 800H1300M300 830H1300"/>
+    <g>
+      <path d="M400 800V260M560 800V260M720 800V260M880 800V260M1040 800V260M1200 800V260"/>
+      <path d="M400 260H1200M400 400H1200M400 530H1200M400 660H1200"/>
+    </g>
+    <g stroke-opacity=".45">
+      <path d="M400 260L560 400M560 260L400 400M720 400L880 530M880 400L720 530M1040 530L1200 660M1200 530L1040 660"/>
+    </g>
+    <path d="M380 830v70h40v-70M540 830v70h40v-70M700 830v70h40v-70M860 830v70h40v-70M1020 830v70h40v-70M1180 830v70h40v-70" stroke-opacity=".6"/>
+    <g fill="#d4935a">
+      <circle cx="400" cy="260" r="5"/><circle cx="1200" cy="260" r="5"/><circle cx="800" cy="530" r="5"/>
+    </g>
+  </g>
+  <g fill="#ebb071" font-family="monospace" font-size="22" letter-spacing="4" fill-opacity=".7">
+    <text x="300" y="160">STRUCTURE — PLACEHOLDER</text>
+    <text x="800" y="960" text-anchor="middle">IMAGEM POR FORNECER / IMAGE PENDING</text>
+  </g>
+</svg>

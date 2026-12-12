@@ -1,0 +1,39 @@
+# Apache configuration (cPanel / shared hosting). Upload together with the dist/ contents.
+
+# --- Force HTTPS ---
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# --- Legacy Portuguese URLs -> English routes ---
+RewriteRule ^sobre-nos/?$ /about [L,R=301]
+RewriteRule ^areas-de-negocio/?$ /business-areas [L,R=301]
+RewriteRule ^construcao-civil/?$ /construction-materials [L,R=301]
+RewriteRule ^projectos/?$ /projects [L,R=301]
+RewriteRule ^contactos/?$ /contact [L,R=301]
+
+# --- SPA fallback: serve index.html for app routes ---
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.html [L]
+
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formspree.io; frame-src https://www.google.com https://maps.google.com; base-uri 'self'; form-action 'self'"
+
+  # Long cache for fingerprinted assets, no cache for HTML.
+  <FilesMatch "\.(js|css|woff2?|webp|avif|png|jpg|svg)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+</IfModule>

@@ -1,0 +1,239 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------
+   Design tokens — palette extracted from the corporate logo (copper
+   gradient) plus warm neutral "ink" tones for text and dark surfaces.
+   ------------------------------------------------------------------ */
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-copper-50: #fbf3ea;
+  --color-copper-100: #f5e2cc;
+  --color-copper-200: #eccbad;
+  --color-copper-300: #ebb071;
+  --color-copper-400: #d4935a;
+  --color-copper-500: #b97547;
+  --color-copper-600: #a05835;
+  --color-copper-700: #863924;
+  --color-copper-800: #702216;
+  --color-copper-900: #4a160e;
+  --color-copper-950: #2a0c07;
+
+  --color-ink-50: #f7f7f8;
+  --color-ink-100: #ececef;
+  --color-ink-200: #d9d9de;
+  --color-ink-300: #b4b4bb;
+  --color-ink-400: #8a8a92;
+  --color-ink-500: #65656d;
+  --color-ink-600: #45454b;
+  --color-ink-700: #2c2c31;
+  --color-ink-800: #1c1c20;
+  --color-ink-900: #131316;
+  --color-ink-950: #0b0b0d;
+
+  /* Breakpoints (Tailwind defaults made explicit): sm 640, md 768, lg 1024, xl 1280 */
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+
+  --animate-grid-pan: grid-pan 40s linear infinite;
+  --animate-scan: scan 7s ease-in-out infinite;
+  --animate-spin-slow: spin 60s linear infinite;
+  --animate-pulse-node: pulse-node 2.4s ease-in-out infinite;
+  --animate-draw: draw 2.4s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  --animate-rail: rail 5s linear infinite;
+
+  @keyframes rail {
+    from {
+      transform: translateX(-10rem);
+    }
+    to {
+      transform: translateX(100vw);
+    }
+  }
+
+  @keyframes grid-pan {
+    to {
+      background-position:
+        120px 120px,
+        120px 120px,
+        24px 24px,
+        24px 24px;
+    }
+  }
+  @keyframes scan {
+    0% {
+      transform: translateY(-10%);
+      opacity: 0;
+    }
+    15%,
+    85% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(110vh);
+      opacity: 0;
+    }
+  }
+  @keyframes pulse-node {
+    0%,
+    100% {
+      opacity: 0.35;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.6);
+    }
+  }
+  @keyframes draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(110%);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+/* Staggered entrance for hero copy; set --d on each element. */
+.rise {
+  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+.fade-in {
+  animation: fade-in 1.2s ease both;
+  animation-delay: var(--d, 0ms);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-white font-sans text-ink-800 antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight text-balance;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-copper-500;
+  }
+  ::selection {
+    @apply bg-copper-300 text-ink-950;
+  }
+}
+
+@layer components {
+  /* Blueprint grid: fine 24px + major 120px lines. */
+  .bg-blueprint {
+    background-image:
+      linear-gradient(to right, rgb(212 147 90 / 0.14) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(212 147 90 / 0.14) 1px, transparent 1px),
+      linear-gradient(to right, rgb(212 147 90 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(212 147 90 / 0.05) 1px, transparent 1px);
+    background-size:
+      120px 120px,
+      120px 120px,
+      24px 24px,
+      24px 24px;
+  }
+  .bg-blueprint-light {
+    background-image:
+      linear-gradient(to right, rgb(134 57 36 / 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(134 57 36 / 0.07) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .text-copper-gradient {
+    background: linear-gradient(100deg, #ebb071 0%, #d4935a 35%, #a05835 70%, #863924 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /* Small uppercase technical label. */
+  .eyebrow {
+    @apply font-mono text-xs font-medium tracking-[0.2em] uppercase;
+  }
+  /* Corner brackets drawn with gradients; they grow on hover of a .group. */
+  .corner-frame {
+    --c: var(--color-copper-500);
+    --s: 14px;
+    background:
+      linear-gradient(var(--c), var(--c)) top left / var(--s) 1px,
+      linear-gradient(var(--c), var(--c)) top left / 1px var(--s),
+      linear-gradient(var(--c), var(--c)) bottom right / var(--s) 1px,
+      linear-gradient(var(--c), var(--c)) bottom right / 1px var(--s);
+    background-repeat: no-repeat;
+    transition: background-size 0.4s ease;
+  }
+  .group:hover .corner-frame,
+  .group:focus-within .corner-frame {
+    --s: 40px;
+  }
+}
+
+/* Scroll-reveal (see components/ui/Reveal). */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  clip-path: inset(0 0 12% 0);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    clip-path 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+[data-reveal='visible'] {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 0 0 0);
+}
+
+/* SVG line drawing (paths use pathLength="1"). */
+.draw-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: var(--animate-draw);
+  animation-delay: var(--draw-delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+  }
+  .draw-line {
+    stroke-dashoffset: 0;
+  }
+}

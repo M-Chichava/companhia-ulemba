@@ -1,0 +1,138 @@
+# Companhia Ulemba — Website
+
+Corporate website for **Companhia Ulemba Sociedade Unipessoal, Lda** (construction materials
+supply, services and logistics — Maputo, Mozambique). Bilingual: Portuguese (Mozambique, default)
+and English.
+
+Stack: React 19 · TypeScript · Vite · Tailwind CSS 4 · React Router 7 · React Hook Form + Zod ·
+Lucide icons. No backend, database or admin panel — all content lives in source files.
+
+## Getting started
+
+Requires Node.js 22+.
+
+```bash
+npm install
+cp .env.example .env   # then edit values
+npm run dev            # http://localhost:5173
+```
+
+| Script                       | Purpose                                  |
+| ---------------------------- | ---------------------------------------- |
+| `npm run dev`                | Development server (shows draft content) |
+| `npm run build`              | Type-check and build to `dist/`          |
+| `npm run preview`            | Serve the production build locally       |
+| `npm run lint` / `typecheck` | ESLint / TypeScript checks               |
+| `npm run format`             | Prettier                                 |
+| `npm run check`              | Typecheck + lint + build                 |
+
+### Environment variables (`.env.example`)
+
+| Variable                     | Purpose                                                                                                  |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `VITE_SITE_URL`              | Public URL (no trailing slash). Enables canonical URLs, absolute OG image and `sitemap.xml`.             |
+| `VITE_CONTACT_FORM_ENDPOINT` | JSON form endpoint, e.g. Formspree `https://formspree.io/f/xxxx`. Empty → form shows "being configured". |
+| `VITE_SHOW_DRAFTS`           | `true` only for a client-review build. Never in production.                                              |
+
+These are public (bundled into the browser). Never put secrets in them.
+
+## Architecture
+
+```
+src/
+  config/       site settings, navigation, SEO, languages, social, UI translations
+  data/         company content: company, contacts, business-areas, materials, projects
+  components/
+    ui/         design-system primitives (Button, Section, FeatureCard, ImageFrame, Modal, form…)
+    layout/     Header, Footer, PageBanner, Breadcrumbs, FloatingActions
+    sections/   page sections (home, projects, contact, CTA, empty state)
+    common/     Seo, OrganizationSchema, LanguageProvider, LanguageSwitcher, PageLoader
+  hooks/        useLanguage
+  layouts/      MainLayout (header, footer, skip link, scroll restoration)
+  pages/        one folder per route (lazy-loaded except Home)
+  routes/       router and route paths (+ legacy PT redirects)
+  services/     contact form submission
+  types/        content and i18n types
+  utils/        helpers (content visibility, dates, opening hours…)
+assets-src/     original client photos (not published)
+public/         static files: icons, logos, processed images, .htaccess
+```
+
+- **i18n**: every content string is `{ pt, en }`. UI strings are in `config/translations.ts`;
+  components use `useLanguage()` → `t(key)` and `localize(value)`.
+- **Draft content**: items with `status: 'draft'` appear only in dev / review builds (no visual marker).
+  See DECISIONS.md D-03.
+- **SEO**: `<Seo page="…">` sets title, description, canonical and OG tags per page; sitemap and
+  robots are generated at build (`vite.config.ts`).
+- **Design tokens**: `src/index.css` (`@theme`) — copper palette from the logo, ink neutrals,
+  animations. All motion respects `prefers-reduced-motion`.
+
+## Updating content
+
+No component changes are needed for content updates.
+
+| To change…                                                           | Edit                         |
+| -------------------------------------------------------------------- | ---------------------------- |
+| Phone, email, WhatsApp, address, hours, map                          | `src/data/contacts.ts`       |
+| About text, mission, vision, values, QHSE, objectives, legal details | `src/data/company.ts`        |
+| Business areas (add one = append an object)                          | `src/data/business-areas.ts` |
+| Material categories, supply services, ordering process, gallery      | `src/data/materials.ts`      |
+| Projects and project categories                                      | `src/data/projects.ts`       |
+| Page titles and meta descriptions                                    | `src/config/seo.ts`          |
+| Buttons, labels, headings                                            | `src/config/translations.ts` |
+| LinkedIn                                                             | `src/config/social.ts`       |
+
+**Publishing a draft**: change `status: 'draft'` to `status: 'published'`.
+
+**Adding a project**: put photos in `public/images/projects/<project-id>/` (WebP, ~1600 px wide),
+then add an entry to `projects` in `src/data/projects.ts`. Only `id`, `status`, `title`,
+`description`, `category` and `projectStatus` are required — leave out anything unconfirmed. Delete
+the two `[Exemplo]` entries.
+
+**Adding photos**: keep originals in `assets-src/images/`, export web versions as WebP
+(≤1600 px wide, quality ~80) to `public/images/site/`, and reference them with bilingual `alt` text.
+
+## Deployment
+
+The build output (`dist/`) is a static site and can be hosted anywhere.
+
+1. Create `.env.production` with the real `VITE_SITE_URL` and `VITE_CONTACT_FORM_ENDPOINT`.
+2. `npm run check`
+3. Upload the **contents** of `dist/` to the web root.
+
+**Apache / cPanel**: `dist/.htaccess` (from `public/.htaccess`) handles HTTPS redirect, SPA
+fallback, legacy URL redirects, security headers and caching. If the form service is not Formspree,
+add its domain to `connect-src` in the Content-Security-Policy.
+
+**Nginx**: use `try_files $uri /index.html;` and port the headers from `.htaccess`.
+**Netlify / Vercel / Cloudflare Pages**: configure a SPA rewrite of `/*` to `/index.html`.
+
+Do not deploy to production or change DNS without the client's approval.
+
+### Post-deployment checklist
+
+- [ ] HTTPS works and HTTP redirects to HTTPS
+- [ ] Every page loads directly by URL (e.g. `/contact`) and on refresh
+- [ ] `/projectos` etc. redirect to the English URLs
+- [ ] `/sitemap.xml` and `/robots.txt` show the production domain
+- [ ] Contact form sends a real message (check the inbox)
+- [ ] WhatsApp and LinkedIn links open correctly
+- [ ] Link preview looks right (e.g. paste the URL in WhatsApp)
+- [ ] Submit the sitemap in Google Search Console
+- [ ] Run Lighthouse on the production URL
+
+## Maintenance
+
+- `npm outdated` monthly; update minor versions, test with `npm run check`.
+- TypeScript is pinned to `~6.0` until `typescript-eslint` supports TS 7 (DECISIONS.md D-05).
+- Keep `CONTENT_REQUIRED.md` up to date as content arrives.
+
+## Handover checklist
+
+- [x] Source code, lint/type-check/build passing
+- [x] Content files documented (above)
+- [x] PROJECT_CONTEXT.md, DECISIONS.md, TASKS.md, CONTENT_REQUIRED.md
+- [ ] Client content confirmed and drafts published (CONTENT_REQUIRED.md)
+- [ ] Form service account created and endpoint configured
+- [ ] Production domain and hosting access
+- [ ] Deployed and post-deployment checklist completed

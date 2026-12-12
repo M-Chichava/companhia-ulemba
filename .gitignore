@@ -1,0 +1,11 @@
+node_modules
+dist
+*.local
+.env
+.env.*
+!.env.example
+.vscode/*
+!.vscode/extensions.json
+
+# Original client photos (unprocessed; may contain private details such as number plates)
+assets-src/
