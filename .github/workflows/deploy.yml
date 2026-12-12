@@ -22,7 +22,6 @@ jobs:
       # The build prerenders every page with the runner's preinstalled Google Chrome.
       # Defaults target https://<owner>.github.io/<repo>/.
       VITE_BASE_PATH: ${{ vars.VITE_BASE_PATH || format('/{0}/', github.event.repository.name) }}
-      VITE_SITE_URL: ${{ vars.VITE_SITE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
       VITE_CONTACT_FORM_ENDPOINT: ${{ vars.VITE_CONTACT_FORM_ENDPOINT }}
     steps:
       - uses: actions/checkout@v4
@@ -30,6 +29,14 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      # Site URL: repository variable, or the GitHub Pages address (host lowercased,
+      # as canonical URLs and the sitemap must match the real address exactly).
+      - name: Set VITE_SITE_URL
+        env:
+          CONFIGURED: ${{ vars.VITE_SITE_URL }}
+        run: |
+          owner="${GITHUB_REPOSITORY_OWNER,,}"
+          echo "VITE_SITE_URL=${CONFIGURED:-https://${owner}.github.io/${GITHUB_REPOSITORY#*/}}" >> "$GITHUB_ENV"
       - run: npm ci
       - run: npm run lint
       - run: npm run build
