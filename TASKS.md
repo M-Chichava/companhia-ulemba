@@ -143,7 +143,7 @@ Legend: `[x]` done and validated · `[~]` partially done / waiting on client · 
 - [x] T107 — Implement lazy loading for non-critical images
 - [x] T108 — Implement route-level code splitting
 - [x] T109 — Prerender all pages at build time (DECISIONS.md D-09)
-- [ ] T110 — Configure Google Analytics — needs ID and consent requirements
+- [x] T110 — Configure Google Analytics (GA4 G-86XLYK3S8W, opt-in consent banner)
 
 ## EPIC 12 — Accessibility and Quality Assurance
 

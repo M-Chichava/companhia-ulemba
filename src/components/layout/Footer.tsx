@@ -10,6 +10,7 @@ import { social } from '@/config/social';
 import { company } from '@/data/company';
 import { contacts } from '@/data/contacts';
 import { useLanguage } from '@/hooks/useLanguage';
+import { OPEN_CONSENT_EVENT } from '@/services/analytics';
 import { assetUrl } from '@/utils/asset';
 
 function Footer() {
@@ -107,6 +108,15 @@ function Footer() {
           <p>
             © {new Date().getFullYear()} {company.legal.name}. {t('footer.rights')}
           </p>
+          {(site.gtmId || site.gaMeasurementId) && (
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event(OPEN_CONSENT_EVENT))}
+              className="text-left underline-offset-4 hover:text-accent hover:underline"
+            >
+              {t('consent.settings')}
+            </button>
+          )}
           <p className="font-mono text-xs">
             {t('footer.nuit')}: {company.legal.nuit} · {t('footer.registry')}:{' '}
             {company.legal.commercialRegistry}

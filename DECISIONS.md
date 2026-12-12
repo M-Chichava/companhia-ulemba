@@ -52,6 +52,13 @@ line drawing, scan lines, scroll reveals, hover traces. All disabled under
 
 **D-12 — Google Maps** uses the exact head-office coordinates (no API key); an address search placed the pin in the wrong part of Maputo.
 
+**D-13 — Google Analytics with opt-in consent.** GA4 (gtag.js) loads only after the visitor clicks
+"Aceitar" on a bilingual banner; "Recusar" keeps it off and deletes GA cookies, and a footer link
+reopens the choice. Advertising signals are always denied. Page views are sent on every route
+change (single-page app). Nothing loads and no banner shows unless `VITE_GA_MEASUREMENT_ID` is set,
+and headless browsers (prerendering) are never tracked. Opt-in is the conservative choice for
+Mozambican and EU visitors alike.
+
 ## Blockers / pending from client
 
 - Hosting type and access (Apache/cPanel assumed for `.htaccess`), production domain.

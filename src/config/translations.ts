@@ -38,6 +38,14 @@ export const translations = {
   'common.newTab': { pt: '(abre num novo separador)', en: '(opens in a new tab)' },
   'theme.toLight': { pt: 'Mudar para modo claro', en: 'Switch to light mode' },
   'theme.toDark': { pt: 'Mudar para modo escuro', en: 'Switch to dark mode' },
+  'consent.title': { pt: 'Privacidade e estatísticas', en: 'Privacy and statistics' },
+  'consent.text': {
+    pt: 'Utilizamos o Google Analytics para perceber como o site é usado e melhorá-lo. Só activamos estes cookies com a sua autorização.',
+    en: 'We use Google Analytics to understand how the site is used and improve it. These cookies are only enabled with your permission.',
+  },
+  'consent.accept': { pt: 'Aceitar', en: 'Accept' },
+  'consent.decline': { pt: 'Recusar', en: 'Decline' },
+  'consent.settings': { pt: 'Preferências de cookies', en: 'Cookie preferences' },
   'language.switch': { pt: 'Mudar idioma', en: 'Change language' },
 
   // Footer

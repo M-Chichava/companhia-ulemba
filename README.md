@@ -34,6 +34,7 @@ npm run dev            # http://localhost:5173
 | `VITE_CONTACT_FORM_ENDPOINT`    | JSON form endpoint, e.g. Formspree `https://formspree.io/f/xxxx`. Empty → form shows "being configured". |
 | `VITE_SHOW_DRAFTS`              | `true` only for a client-review build. Never in production.                                              |
 | `VITE_BASE_PATH`                | Sub-path when not at the domain root (e.g. `/companhia-ulemba/` on GitHub Pages).                        |
+| `VITE_GA_MEASUREMENT_ID`        | Google Analytics 4 ID (`G-…`). Empty = no analytics, no cookie banner.                                   |
 | `VITE_GOOGLE_SITE_VERIFICATION` | Google Search Console HTML-tag code.                                                                     |
 
 These are public (bundled into the browser). Never put secrets in them.
@@ -83,6 +84,18 @@ public/         static files: icons, logos, processed images, .htaccess
   `content` value into `VITE_GOOGLE_SITE_VERIFICATION` (repository variable for GitHub Pages),
   redeploy, click _Verify_, then submit `sitemap.xml`. For the business to appear on Google Maps,
   also create a **Google Business Profile** with the same name, address and phone.
+
+## Google Analytics
+
+- GA4 property **Ulemba**, measurement ID `G-86XLYK3S8W` (default in `src/config/site.ts`;
+  override with `VITE_GA_MEASUREMENT_ID`).
+- Visitors see a consent banner; nothing loads until they accept (DECISIONS.md D-13).
+- The site sends a `page_view` on every page change itself. In GA4 → Admin → Data streams →
+  Ulemba → Enhanced measurement → Page views → _Show advanced settings_, **untick "Page changes
+  based on browser history events"** to avoid counting page changes twice.
+- Optional Google Tag Manager: set `VITE_GTM_ID` (e.g. `GTM-54WMQT85`); GTM is then loaded instead
+  of GA4 and the GA4 Google tag must be configured and published inside the container. Pages push
+  a `virtual_page_view` dataLayer event on each navigation.
 
 ## Updating content
 

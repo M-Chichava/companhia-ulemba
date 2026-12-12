@@ -1,4 +1,5 @@
 import { Outlet, ScrollRestoration, useNavigation } from 'react-router';
+import Analytics from '@/components/common/Analytics';
 import FloatingActions from '@/components/layout/FloatingActions';
 import Footer from '@/components/layout/Footer';
 import Header from '@/components/layout/Header';
@@ -31,6 +32,7 @@ function MainLayout() {
       </main>
       <Footer />
       <FloatingActions />
+      <Analytics />
       <ScrollRestoration />
     </div>
   );
