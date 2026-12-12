@@ -5,9 +5,9 @@ import Container from './Container';
 export type Tone = 'light' | 'muted' | 'dark';
 
 const tones: Record<Tone, string> = {
-  light: 'bg-white text-ink-800',
-  muted: 'bg-ink-50 text-ink-800 bg-blueprint-light',
-  dark: 'bg-ink-950 text-ink-200',
+  light: 'bg-surface text-fg-2',
+  muted: 'bg-surface-2 text-fg-2 bg-blueprint-light',
+  dark: 'bg-band text-fg-2',
 };
 
 interface SectionProps {

@@ -36,6 +36,8 @@ export const translations = {
     en: 'Hello, I would like more information about your services.',
   },
   'common.newTab': { pt: '(abre num novo separador)', en: '(opens in a new tab)' },
+  'theme.toLight': { pt: 'Mudar para modo claro', en: 'Switch to light mode' },
+  'theme.toDark': { pt: 'Mudar para modo escuro', en: 'Switch to dark mode' },
   'language.switch': { pt: 'Mudar idioma', en: 'Change language' },
 
   // Footer

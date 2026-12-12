@@ -77,30 +77,30 @@ function HeroGraphic({ className }: { className?: string }) {
           cx="300"
           cy="300"
           r="275"
-          stroke="#d4935a"
+          stroke="var(--color-draw-1)"
           strokeOpacity=".25"
           strokeDasharray="2 10"
         />
       </g>
-      <circle cx="300" cy="300" r="240" stroke="#d4935a" strokeOpacity=".1" />
+      <circle cx="300" cy="300" r="240" stroke="var(--color-draw-1)" strokeOpacity=".1" />
 
-      <g stroke="#d4935a" strokeOpacity=".18" strokeDasharray="3 6">
+      <g stroke="var(--color-draw-1)" strokeOpacity=".18" strokeDasharray="3 6">
         {ground.map((d, i) => (
           <path key={d} d={d} pathLength={1} className="draw-line" style={delay(i * 25)} />
         ))}
       </g>
 
-      <g stroke="#d4935a" strokeWidth="1.6" strokeLinecap="round">
+      <g stroke="var(--color-draw-1)" strokeWidth="1.6" strokeLinecap="round">
         {columns.map((d, i) => (
           <path key={d} d={d} pathLength={1} className="draw-line" style={delay(300 + i * 60)} />
         ))}
       </g>
-      <g stroke="#ebb071" strokeOpacity=".8" strokeWidth="1.1" strokeLinecap="round">
+      <g stroke="var(--color-draw-2)" strokeOpacity=".8" strokeWidth="1.1" strokeLinecap="round">
         {beams.map((d, i) => (
           <path key={d} d={d} pathLength={1} className="draw-line" style={delay(900 + i * 22)} />
         ))}
       </g>
-      <g stroke="#a05835" strokeOpacity=".7" strokeWidth="1">
+      <g stroke="var(--color-draw-3)" strokeOpacity=".7" strokeWidth="1">
         {bracing.map((d, i) => (
           <path key={d} d={d} pathLength={1} className="draw-line" style={delay(2000 + i * 40)} />
         ))}
@@ -110,13 +110,13 @@ function HeroGraphic({ className }: { className?: string }) {
       <g className="fade-in" style={{ '--d': '2600ms' } as CSSProperties}>
         <path
           d={`M${dimX1 + 20} ${dimY1}V${dimY2}M${dimX1 + 12} ${dimY1}h16M${dimX1 + 12} ${dimY2}h16`}
-          stroke="#ebb071"
+          stroke="var(--color-draw-2)"
           strokeOpacity=".6"
         />
         <text
           x={dimX1 + 30}
           y={(dimY1 + dimY2) / 2}
-          fill="#ebb071"
+          fill="var(--color-draw-2)"
           fillOpacity=".7"
           fontFamily="JetBrains Mono, monospace"
           fontSize="11"
@@ -127,7 +127,7 @@ function HeroGraphic({ className }: { className?: string }) {
         <text
           x="40"
           y="560"
-          fill="#d4935a"
+          fill="var(--color-draw-1)"
           fillOpacity=".55"
           fontFamily="JetBrains Mono, monospace"
           fontSize="11"
@@ -139,12 +139,12 @@ function HeroGraphic({ className }: { className?: string }) {
 
       {nodes.map(([cx, cy], i) => (
         <g key={i}>
-          <circle cx={cx} cy={cy} r="7" fill="#ebb071" fillOpacity=".15" />
+          <circle cx={cx} cy={cy} r="7" fill="var(--color-draw-2)" fillOpacity=".15" />
           <circle
             cx={cx}
             cy={cy}
             r="3"
-            fill="#ebb071"
+            fill="var(--color-draw-2)"
             className="motion-safe:animate-pulse-node"
             style={{ transformOrigin: `${cx}px ${cy}px`, animationDelay: `${i * 400}ms` }}
           />

@@ -23,14 +23,14 @@ function AreaRow({ area, index }: { area: BusinessArea; index: number }) {
     <article
       className={cn(
         'group relative grid overflow-hidden border lg:grid-cols-2',
-        area.primary ? 'border-copper-300 bg-white' : 'border-ink-200 bg-white',
+        area.primary ? 'border-copper-300 bg-surface' : 'border-line bg-surface',
       )}
     >
       <span aria-hidden className="corner-frame pointer-events-none absolute inset-0 z-10" />
       <ImageFrame image={area.image} className="aspect-video lg:aspect-auto lg:min-h-80" />
       <div className="flex flex-col p-8 lg:p-12">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="font-mono text-xs text-ink-400">
+          <span className="font-mono text-xs text-fg-subtle">
             {String(index + 1).padStart(2, '0')}
           </span>
           {area.primary && (
@@ -40,15 +40,13 @@ function AreaRow({ area, index }: { area: BusinessArea; index: number }) {
           )}
         </div>
         <div className="mt-6 flex items-center gap-4">
-          <span className="flex size-12 items-center justify-center border border-copper-200 text-copper-700">
+          <span className="flex size-12 items-center justify-center border border-accent-line text-accent">
             <Icon aria-hidden className="size-6" strokeWidth={1.5} />
           </span>
-          <h3 className="text-2xl font-semibold text-ink-950 sm:text-3xl">
-            {localize(area.title)}
-          </h3>
+          <h3 className="text-2xl font-semibold text-fg sm:text-3xl">{localize(area.title)}</h3>
         </div>
-        <p className="mt-3 font-medium text-copper-700">{localize(area.summary)}</p>
-        <p className="mt-4 text-lg leading-relaxed text-ink-600">{localize(area.description)}</p>
+        <p className="mt-3 font-medium text-accent">{localize(area.summary)}</p>
+        <p className="mt-4 text-lg leading-relaxed text-fg-muted">{localize(area.description)}</p>
         <div className="mt-auto flex flex-wrap gap-3 pt-8">
           {area.href && (
             <Button to={area.href} icon={ArrowRight}>
@@ -90,13 +88,13 @@ function BusinessAreas() {
             </Reveal>
           ))}
           <Reveal as="li">
-            <div className="flex flex-col items-start gap-4 border border-dashed border-ink-300 bg-white/60 p-8 sm:flex-row sm:items-center">
-              <span className="flex size-12 shrink-0 items-center justify-center border border-dashed border-copper-400 text-copper-600">
+            <div className="flex flex-col items-start gap-4 border border-dashed border-line-strong bg-surface/60 p-8 sm:flex-row sm:items-center">
+              <span className="flex size-12 shrink-0 items-center justify-center border border-dashed border-copper-400 text-accent">
                 <Plus aria-hidden className="size-6" />
               </span>
               <div>
-                <h3 className="text-lg font-semibold text-ink-950">{t('areas.expansion.title')}</h3>
-                <p className="mt-1 text-ink-600">{t('areas.expansion.text')}</p>
+                <h3 className="text-lg font-semibold text-fg">{t('areas.expansion.title')}</h3>
+                <p className="mt-1 text-fg-muted">{t('areas.expansion.text')}</p>
               </div>
             </div>
           </Reveal>

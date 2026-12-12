@@ -34,11 +34,14 @@ minimum 3 s fill time (Formspree adds its own filtering).
 **D-08 — Sitemap and robots generated at build** from `ROUTES` + `VITE_SITE_URL`
 (`vite.config.ts`), so they never drift from the real pages.
 
-**D-09 — Prerendering evaluated, not adopted yet (T106).** Google renders client-side React, and
-every page sets its own metadata. Social-media crawlers (Facebook/LinkedIn/WhatsApp) do not run JS
-and will see the fallback metadata from `index.html` (company-wide title/description + OG image).
-If per-page link previews matter, add build-time prerendering (e.g. `vite-prerender-plugin`) once
-hosting is known.
+**D-09 — Build-time prerendering (adopted).** `npm run build` runs `scripts/prerender.mjs`, which
+opens every route in headless Chrome and saves the rendered HTML (`about.html`, `contact.html`…,
+`404.html`). Crawlers and link-preview bots that do not run JavaScript get full content and
+per-page metadata, and direct links return HTTP 200 instead of a 404 fallback. The browser app
+still renders with `createRoot`; `main.tsx` removes the prerendered head tags first to avoid
+duplicates. Needs Chrome/Edge (`CHROME_PATH` or a standard path; GitHub runners have it) — without
+one the step is skipped and the site works as a plain SPA. Language stays in app state (D-04), so
+only the Portuguese version is prerendered/indexed.
 
 **D-10 — Imagery.** No photos were provided. `ImageFrame` shows a labelled blueprint placeholder;
 the hero uses an animated SVG structure instead of a photo. Real photos go in `/public/images`.

@@ -1,12 +1,15 @@
 import { RouterProvider } from 'react-router';
 import LanguageProvider from '@/components/common/LanguageProvider';
+import ThemeProvider from '@/components/common/ThemeProvider';
 import { router } from '@/routes';
 
 function App() {
   return (
-    <LanguageProvider>
-      <RouterProvider router={router} />
-    </LanguageProvider>
+    <ThemeProvider>
+      <LanguageProvider>
+        <RouterProvider router={router} />
+      </LanguageProvider>
+    </ThemeProvider>
   );
 }
 

@@ -9,7 +9,7 @@ function LanguageSwitcher() {
     <div
       role="group"
       aria-label={t('language.switch')}
-      className="flex border border-white/15 font-mono text-xs"
+      className="flex border border-line-strong font-mono text-xs"
     >
       {LANGUAGES.map(({ code, label, htmlLang }) => (
         <button
@@ -20,7 +20,7 @@ function LanguageSwitcher() {
           aria-pressed={language === code}
           className={cn(
             'px-2.5 py-1.5 transition-colors duration-200',
-            language === code ? 'bg-copper-400 text-ink-950' : 'text-ink-300 hover:text-white',
+            language === code ? 'bg-copper-400 text-ink-950' : 'text-fg-muted hover:text-fg',
           )}
         >
           {label}

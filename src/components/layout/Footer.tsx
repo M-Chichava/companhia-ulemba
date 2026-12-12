@@ -15,28 +15,29 @@ import { assetUrl } from '@/utils/asset';
 function Footer() {
   const { t, localize } = useLanguage();
 
+  // `dark` scopes the dark-theme tokens, so the footer stays dark in both modes.
   return (
-    <footer className="relative overflow-hidden border-t border-white/10 bg-ink-950 text-ink-300">
+    <footer className="dark relative overflow-hidden border-t border-line bg-band text-fg-muted">
       <div aria-hidden className="bg-blueprint absolute inset-0 opacity-40" />
       <Container className="relative grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <div className="flex items-center gap-4">
             <img src={assetUrl(site.logoMark)} alt="" width={64} height={64} className="size-16" />
-            <span className="font-display text-xl tracking-[0.12em] text-white uppercase">
-              Companhia <span className="font-bold text-copper-300">Ulemba</span>
+            <span className="font-display text-xl tracking-[0.12em] text-fg uppercase">
+              Companhia <span className="font-bold text-accent">Ulemba</span>
             </span>
           </div>
           <p className="mt-6 max-w-sm leading-relaxed">{localize(company.intro)}</p>
         </div>
 
         <nav aria-labelledby="footer-nav" className="lg:col-span-3">
-          <h2 id="footer-nav" className="eyebrow text-copper-300">
+          <h2 id="footer-nav" className="eyebrow text-accent">
             {t('footer.navigation')}
           </h2>
           <ul className="mt-5 space-y-3">
             {NAV_ITEMS.map(({ to, labelKey }) => (
               <li key={to}>
-                <Link to={to} className="transition-colors hover:text-copper-300">
+                <Link to={to} className="transition-colors hover:text-accent">
                   {t(labelKey)}
                 </Link>
               </li>
@@ -45,16 +46,13 @@ function Footer() {
         </nav>
 
         <div className="lg:col-span-4">
-          <h2 className="eyebrow text-copper-300">{t('footer.contact')}</h2>
+          <h2 className="eyebrow text-accent">{t('footer.contact')}</h2>
           <ul className="mt-5 space-y-4">
             <li className="flex items-start gap-3">
-              <Phone aria-hidden className="mt-0.5 size-4 shrink-0 text-copper-400" />
+              <Phone aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />
               <span className="sr-only">{t('contact.phone')}: </span>
               {contacts.phone ? (
-                <a
-                  href={`tel:${contacts.phone.replace(/\s/g, '')}`}
-                  className="hover:text-copper-300"
-                >
+                <a href={`tel:${contacts.phone.replace(/\s/g, '')}`} className="hover:text-accent">
                   {contacts.phone}
                 </a>
               ) : (
@@ -62,10 +60,10 @@ function Footer() {
               )}
             </li>
             <li className="flex items-start gap-3">
-              <Mail aria-hidden className="mt-0.5 size-4 shrink-0 text-copper-400" />
+              <Mail aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />
               <span className="sr-only">{t('contact.email')}: </span>
               {contacts.email ? (
-                <a href={`mailto:${contacts.email}`} className="hover:text-copper-300">
+                <a href={`mailto:${contacts.email}`} className="hover:text-accent">
                   {contacts.email}
                 </a>
               ) : (
@@ -73,28 +71,28 @@ function Footer() {
               )}
             </li>
             <li className="flex items-start gap-3">
-              <MapPin aria-hidden className="mt-0.5 size-4 shrink-0 text-copper-400" />
+              <MapPin aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />
               <span className="sr-only">{t('contact.address')}: </span>
               {contacts.address ? <span>{localize(contacts.address)}</span> : <Pending />}
             </li>
             {contacts.hours && (
               <li className="flex items-start gap-3">
-                <Clock aria-hidden className="mt-0.5 size-4 shrink-0 text-copper-400" />
+                <Clock aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />
                 <span className="sr-only">{t('contact.hours')}: </span>
                 <span className="flex flex-col items-start gap-2">
                   {localize(contacts.hours)}
-                  <OpenStatusBadge tone="dark" />
+                  <OpenStatusBadge />
                 </span>
               </li>
             )}
           </ul>
 
-          <h2 className="eyebrow mt-8 text-copper-300">{t('footer.follow')}</h2>
+          <h2 className="eyebrow mt-8 text-accent">{t('footer.follow')}</h2>
           <a
             href={social.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 inline-flex size-11 items-center justify-center border border-white/15 transition-colors hover:border-copper-400 hover:text-copper-300"
+            className="mt-4 inline-flex size-11 items-center justify-center border border-line-strong transition-colors hover:border-copper-400 hover:text-accent"
           >
             <LinkedInIcon className="size-5" />
             <span className="sr-only">
@@ -104,8 +102,8 @@ function Footer() {
         </div>
       </Container>
 
-      <div className="relative border-t border-white/10">
-        <Container className="flex flex-col gap-2 py-6 text-sm text-ink-500 sm:flex-row sm:justify-between">
+      <div className="relative border-t border-line">
+        <Container className="flex flex-col gap-2 py-6 text-sm text-fg-subtle sm:flex-row sm:justify-between">
           <p>
             © {new Date().getFullYear()} {company.legal.name}. {t('footer.rights')}
           </p>

@@ -33,10 +33,10 @@ function SectionHeading({
         className={cn(
           'eyebrow flex items-center gap-3',
           align === 'center' && 'justify-center',
-          dark ? 'text-copper-300' : 'text-copper-700',
+          dark ? 'text-accent' : 'text-accent',
         )}
       >
-        {index && <span className={dark ? 'text-ink-400' : 'text-ink-400'}>{index}</span>}
+        {index && <span className="text-fg-subtle">{index}</span>}
         <span aria-hidden className="h-px w-10 bg-current" />
         {eyebrow}
       </p>
@@ -44,13 +44,15 @@ function SectionHeading({
         id={id}
         className={cn(
           'mt-5 text-3xl font-semibold sm:text-4xl lg:text-5xl',
-          dark ? 'text-white' : 'text-ink-950',
+          dark ? 'text-fg' : 'text-fg',
         )}
       >
         {title}
       </h2>
       {description && (
-        <div className={cn('mt-5 text-lg leading-relaxed', dark ? 'text-ink-300' : 'text-ink-600')}>
+        <div
+          className={cn('mt-5 text-lg leading-relaxed', dark ? 'text-fg-muted' : 'text-fg-muted')}
+        >
           {description}
         </div>
       )}

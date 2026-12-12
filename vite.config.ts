@@ -32,6 +32,12 @@ function seoFiles(siteUrl: string): Plugin {
         fileName: 'robots.txt',
         source: `User-agent: *\nAllow: /\n${base ? `\nSitemap: ${base}/sitemap.xml\n` : ''}`,
       });
+      // Route list for scripts/prerender.mjs (deleted again after prerendering).
+      this.emitFile({
+        type: 'asset',
+        fileName: 'prerender-routes.json',
+        source: JSON.stringify(Object.values(ROUTES)),
+      });
     },
   };
 }

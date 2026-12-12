@@ -10,7 +10,7 @@ import { useLanguage } from '@/hooks/useLanguage';
 import { cn } from '@/utils/cn';
 
 const control =
-  'block w-full border bg-white px-4 py-3 text-ink-900 placeholder:text-ink-400 transition-colors duration-200 focus:border-copper-500 focus:outline-none focus:ring-2 focus:ring-copper-500/20 aria-[invalid=true]:border-red-600';
+  'block w-full border bg-surface px-4 py-3 text-fg placeholder:text-fg-subtle transition-colors duration-200 focus:border-copper-500 focus:outline-none focus:ring-2 focus:ring-copper-500/20 aria-[invalid=true]:border-red-600';
 
 interface FieldProps {
   id: string;
@@ -28,13 +28,15 @@ export function Field({ id, label, error, hint, optional, children, className }:
 
   return (
     <div className={className}>
-      <label htmlFor={id} className="mb-2 block text-sm font-medium text-ink-800">
+      <label htmlFor={id} className="mb-2 block text-sm font-medium text-fg-2">
         {label}
-        {optional && <span className="ml-1 font-normal text-ink-400">({t('form.optional')})</span>}
+        {optional && (
+          <span className="ml-1 font-normal text-fg-subtle">({t('form.optional')})</span>
+        )}
       </label>
       {children}
       {hint && !error && (
-        <p id={`${id}-hint`} className="mt-1.5 text-sm text-ink-500">
+        <p id={`${id}-hint`} className="mt-1.5 text-sm text-fg-subtle">
           {hint}
         </p>
       )}
@@ -42,7 +44,7 @@ export function Field({ id, label, error, hint, optional, children, className }:
         <p
           id={`${id}-error`}
           role="alert"
-          className="mt-1.5 flex items-center gap-1.5 text-sm text-red-700"
+          className="mt-1.5 flex items-center gap-1.5 text-sm text-red-700 dark:text-red-400"
         >
           <CircleAlert aria-hidden className="size-4 shrink-0" />
           {error}
@@ -56,14 +58,14 @@ export function Input({
   className,
   ...props
 }: InputHTMLAttributes<HTMLInputElement> & { ref?: Ref<HTMLInputElement> }) {
-  return <input className={cn(control, 'border-ink-200', className)} {...props} />;
+  return <input className={cn(control, 'border-line', className)} {...props} />;
 }
 
 export function Textarea({
   className,
   ...props
 }: TextareaHTMLAttributes<HTMLTextAreaElement> & { ref?: Ref<HTMLTextAreaElement> }) {
-  return <textarea className={cn(control, 'min-h-36 border-ink-200', className)} {...props} />;
+  return <textarea className={cn(control, 'min-h-36 border-line', className)} {...props} />;
 }
 
 export function Select({
@@ -72,7 +74,7 @@ export function Select({
   ...props
 }: SelectHTMLAttributes<HTMLSelectElement> & { ref?: Ref<HTMLSelectElement> }) {
   return (
-    <select className={cn(control, 'border-ink-200 pr-10', className)} {...props}>
+    <select className={cn(control, 'border-line pr-10', className)} {...props}>
       {children}
     </select>
   );

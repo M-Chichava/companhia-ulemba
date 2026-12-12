@@ -150,10 +150,7 @@ function Materials() {
           />
           <Reveal className="relative mt-16">
             {/* Connecting rail (desktop), drawn when revealed */}
-            <div
-              aria-hidden
-              className="absolute top-6 right-0 left-0 hidden h-px bg-white/10 lg:block"
-            >
+            <div aria-hidden className="absolute top-6 right-0 left-0 hidden h-px bg-line lg:block">
               <div className="h-px origin-left bg-linear-to-r from-copper-300 to-copper-600 transition-transform delay-300 duration-2000 ease-out in-data-[reveal=hidden]:scale-x-0" />
             </div>
             <ol className="grid gap-10 lg:grid-cols-5 lg:gap-6">
@@ -161,14 +158,12 @@ function Materials() {
                 const Icon = step.icon;
                 return (
                   <li key={step.id} className="relative">
-                    <span className="relative z-10 flex size-12 items-center justify-center border border-copper-400 bg-ink-950 text-copper-300">
+                    <span className="relative z-10 flex size-12 items-center justify-center border border-copper-400 bg-band text-accent">
                       {Icon ? <Icon aria-hidden className="size-5" /> : pad(i + 1)}
                     </span>
-                    <p className="mt-6 font-mono text-xs text-ink-500">{pad(i + 1)}</p>
-                    <h3 className="mt-2 text-lg font-semibold text-white">
-                      {localize(step.title)}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-ink-300">
+                    <p className="mt-6 font-mono text-xs text-fg-subtle">{pad(i + 1)}</p>
+                    <h3 className="mt-2 text-lg font-semibold text-fg">{localize(step.title)}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-fg-muted">
                       {localize(step.description)}
                     </p>
                   </li>

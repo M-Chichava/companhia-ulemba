@@ -24,7 +24,7 @@ function ImageFrame({ image, className, priority = false }: ImageFrameProps) {
         role="img"
         aria-label={t('common.imagePending')}
         className={cn(
-          'bg-blueprint relative flex items-center justify-center overflow-hidden bg-ink-900 text-copper-300',
+          'bg-blueprint relative flex items-center justify-center overflow-hidden bg-surface text-accent',
           className,
         )}
       >
@@ -37,7 +37,7 @@ function ImageFrame({ image, className, priority = false }: ImageFrameProps) {
   }
 
   return (
-    <div className={cn('relative overflow-hidden bg-ink-900', className)}>
+    <div className={cn('relative overflow-hidden bg-surface', className)}>
       <img
         src={assetUrl(image.src)}
         alt={localize(image.alt)}

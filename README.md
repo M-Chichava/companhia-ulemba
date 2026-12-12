@@ -28,11 +28,13 @@ npm run dev            # http://localhost:5173
 
 ### Environment variables (`.env.example`)
 
-| Variable                     | Purpose                                                                                                  |
-| ---------------------------- | -------------------------------------------------------------------------------------------------------- |
-| `VITE_SITE_URL`              | Public URL (no trailing slash). Enables canonical URLs, absolute OG image and `sitemap.xml`.             |
-| `VITE_CONTACT_FORM_ENDPOINT` | JSON form endpoint, e.g. Formspree `https://formspree.io/f/xxxx`. Empty → form shows "being configured". |
-| `VITE_SHOW_DRAFTS`           | `true` only for a client-review build. Never in production.                                              |
+| Variable                        | Purpose                                                                                                  |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `VITE_SITE_URL`                 | Public URL (no trailing slash). Enables canonical URLs, absolute OG image and `sitemap.xml`.             |
+| `VITE_CONTACT_FORM_ENDPOINT`    | JSON form endpoint, e.g. Formspree `https://formspree.io/f/xxxx`. Empty → form shows "being configured". |
+| `VITE_SHOW_DRAFTS`              | `true` only for a client-review build. Never in production.                                              |
+| `VITE_BASE_PATH`                | Sub-path when not at the domain root (e.g. `/companhia-ulemba/` on GitHub Pages).                        |
+| `VITE_GOOGLE_SITE_VERIFICATION` | Google Search Console HTML-tag code.                                                                     |
 
 These are public (bundled into the browser). Never put secrets in them.
 
@@ -66,6 +68,21 @@ public/         static files: icons, logos, processed images, .htaccess
   robots are generated at build (`vite.config.ts`).
 - **Design tokens**: `src/index.css` (`@theme`) — copper palette from the logo, ink neutrals,
   animations. All motion respects `prefers-reduced-motion`.
+
+## SEO and indexing
+
+- **Prerendering**: `npm run build` saves every page as static HTML (see DECISIONS.md D-09), so
+  search engines and link previews (WhatsApp, LinkedIn, Facebook) see real content and per-page
+  titles/descriptions. `npm run build:spa` skips it.
+- **Per page**: unique title, description, canonical URL, robots, Open Graph and Twitter tags
+  (`src/config/seo.ts`).
+- **Structured data**: local business (address, map pin, hours, contacts) and website on the home
+  page; breadcrumbs on internal pages.
+- **sitemap.xml / robots.txt**: generated at build from the routes and `VITE_SITE_URL`.
+- **Google Search Console**: add the site as a _URL-prefix_ property, choose _HTML tag_, copy the
+  `content` value into `VITE_GOOGLE_SITE_VERIFICATION` (repository variable for GitHub Pages),
+  redeploy, click _Verify_, then submit `sitemap.xml`. For the business to appear on Google Maps,
+  also create a **Google Business Profile** with the same name, address and phone.
 
 ## Updating content
 

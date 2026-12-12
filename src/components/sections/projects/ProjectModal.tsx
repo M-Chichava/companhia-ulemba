@@ -42,19 +42,19 @@ function ProjectModal({ project, onClose }: ProjectModalProps) {
           <ImageFrame image={project.cover} className="aspect-16/7" priority />
           <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[1fr_16rem]">
             <div>
-              <p className="leading-relaxed text-ink-300">{localize(project.description)}</p>
+              <p className="leading-relaxed text-fg-muted">{localize(project.description)}</p>
               {project.gallery && project.gallery.length > 0 && (
                 <div className="mt-8">
-                  <h3 className="eyebrow mb-4 text-copper-300">{t('projects.gallery')}</h3>
+                  <h3 className="eyebrow mb-4 text-accent">{t('projects.gallery')}</h3>
                   <Gallery images={project.gallery} />
                 </div>
               )}
             </div>
-            <dl className="h-fit divide-y divide-white/10 border border-white/10">
+            <dl className="h-fit divide-y divide-line border border-line">
               {facts.map((fact) => (
                 <div key={fact.label} className="px-4 py-3">
-                  <dt className="eyebrow text-[10px] text-ink-500">{fact.label}</dt>
-                  <dd className="mt-1 text-white">{fact.value}</dd>
+                  <dt className="eyebrow text-[10px] text-fg-subtle">{fact.label}</dt>
+                  <dd className="mt-1 text-fg">{fact.value}</dd>
                 </div>
               ))}
             </dl>

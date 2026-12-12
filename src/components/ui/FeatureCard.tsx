@@ -31,8 +31,8 @@ function FeatureCard({
       className={cn(
         'group relative flex h-full flex-col overflow-hidden border p-7 transition-colors duration-300',
         dark
-          ? 'border-white/10 bg-ink-900/60 backdrop-blur-sm hover:border-copper-500/50'
-          : 'border-ink-200 bg-white hover:border-copper-300',
+          ? 'border-line bg-surface/60 backdrop-blur-sm hover:border-copper-500/50'
+          : 'border-line bg-surface hover:border-copper-300',
         className,
       )}
     >
@@ -49,24 +49,22 @@ function FeatureCard({
             className={cn(
               'flex size-12 items-center justify-center border transition-colors duration-300',
               dark
-                ? 'border-copper-500/40 text-copper-300 group-hover:bg-copper-500/10'
-                : 'border-copper-200 text-copper-700 group-hover:bg-copper-50',
+                ? 'border-copper-500/40 text-accent group-hover:bg-copper-500/10'
+                : 'border-accent-line text-accent group-hover:bg-accent-soft',
             )}
           >
             <Icon aria-hidden className="size-6" strokeWidth={1.5} />
           </span>
         )}
         {index && (
-          <span className={cn('font-mono text-xs', dark ? 'text-ink-500' : 'text-ink-300')}>
+          <span className={cn('font-mono text-xs', dark ? 'text-fg-subtle' : 'text-fg-subtle')}>
             {index}
           </span>
         )}
       </div>
 
-      <h3 className={cn('mt-5 text-xl font-semibold', dark ? 'text-white' : 'text-ink-950')}>
-        {title}
-      </h3>
-      <p className={cn('mt-3 leading-relaxed', dark ? 'text-ink-300' : 'text-ink-600')}>
+      <h3 className={cn('mt-5 text-xl font-semibold', dark ? 'text-fg' : 'text-fg')}>{title}</h3>
+      <p className={cn('mt-3 leading-relaxed', dark ? 'text-fg-muted' : 'text-fg-muted')}>
         {description}
       </p>
       {footer && <div className="mt-auto pt-6">{footer}</div>}

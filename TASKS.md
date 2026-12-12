@@ -137,12 +137,12 @@ Legend: `[x]` done and validated · `[~]` partially done / waiting on client · 
 - [x] T101 — Configure social media preview images (`og-image.png`)
 - [~] T102 — Generate sitemap.xml — generated at build once `VITE_SITE_URL` is set
 - [x] T103 — Generate robots.txt (at build)
-- [x] T104 — Implement Organization structured data
+- [x] T104 — Implement structured data (HomeAndConstructionBusiness + WebSite + BreadcrumbList)
 - [x] T105 — Configure favicon and application icons
 - [x] T106 — Optimize images using WebP
 - [x] T107 — Implement lazy loading for non-critical images
 - [x] T108 — Implement route-level code splitting
-- [x] T109 — Evaluate prerendering (DECISIONS.md D-09)
+- [x] T109 — Prerender all pages at build time (DECISIONS.md D-09)
 - [ ] T110 — Configure Google Analytics — needs ID and consent requirements
 
 ## EPIC 12 — Accessibility and Quality Assurance

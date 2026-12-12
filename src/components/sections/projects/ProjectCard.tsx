@@ -14,7 +14,7 @@ function ProjectCard({ project, onOpen }: ProjectCardProps) {
   const category = projectCategories.find((c) => c.id === project.category);
 
   return (
-    <article className="group relative h-full border border-ink-200 bg-white transition-colors duration-300 hover:border-copper-400">
+    <article className="group relative h-full border border-line bg-surface transition-colors duration-300 hover:border-copper-400">
       <div className="relative overflow-hidden">
         <ImageFrame
           image={project.cover}
@@ -32,10 +32,10 @@ function ProjectCard({ project, onOpen }: ProjectCardProps) {
       <div className="p-6">
         <div className="flex flex-wrap items-center gap-2">
           {category && (
-            <span className="eyebrow text-[10px] text-copper-700">{localize(category.label)}</span>
+            <span className="eyebrow text-[10px] text-accent">{localize(category.label)}</span>
           )}
         </div>
-        <h3 className="mt-3 text-xl font-semibold text-ink-950">
+        <h3 className="mt-3 text-xl font-semibold text-fg">
           {/* Stretched button makes the whole card clickable. */}
           <button
             type="button"
@@ -46,12 +46,12 @@ function ProjectCard({ project, onOpen }: ProjectCardProps) {
           </button>
         </h3>
         {project.location && (
-          <p className="mt-2 flex items-center gap-1.5 text-sm text-ink-500">
+          <p className="mt-2 flex items-center gap-1.5 text-sm text-fg-subtle">
             <MapPin aria-hidden className="size-4" />
             {localize(project.location)}
           </p>
         )}
-        <p className="mt-5 flex items-center gap-1.5 text-sm font-semibold text-copper-700">
+        <p className="mt-5 flex items-center gap-1.5 text-sm font-semibold text-accent">
           {t('projects.viewDetails')}
           <ArrowUpRight
             aria-hidden

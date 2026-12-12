@@ -23,4 +23,6 @@ export const site = {
    * When empty, the form shows a "pending configuration" notice and does not submit.
    */
   contactFormEndpoint: env.VITE_CONTACT_FORM_ENDPOINT ?? '',
+  /** Google Search Console HTML-tag verification code (env: VITE_GOOGLE_SITE_VERIFICATION). */
+  googleSiteVerification: env.VITE_GOOGLE_SITE_VERIFICATION ?? '',
 } as const;

@@ -27,13 +27,13 @@ function InfoRow({
   children: ReactNode;
 }) {
   return (
-    <li className="flex gap-4 border-b border-ink-200 py-5 first:pt-0">
-      <span className="flex size-11 shrink-0 items-center justify-center border border-copper-200 text-copper-700">
+    <li className="flex gap-4 border-b border-line py-5 first:pt-0">
+      <span className="flex size-11 shrink-0 items-center justify-center border border-accent-line text-accent">
         {icon}
       </span>
       <div>
-        <p className="eyebrow text-[10px] text-ink-500">{label}</p>
-        <div className="mt-1 text-lg text-ink-900">{children}</div>
+        <p className="eyebrow text-[10px] text-fg-subtle">{label}</p>
+        <div className="mt-1 text-lg text-fg">{children}</div>
       </div>
     </li>
   );
@@ -74,7 +74,7 @@ function Contact() {
                   {contacts.phone ? (
                     <a
                       href={`tel:${contacts.phone.replace(/\s/g, '')}`}
-                      className="hover:text-copper-700"
+                      className="hover:text-accent"
                     >
                       {contacts.phone}
                     </a>
@@ -87,7 +87,7 @@ function Contact() {
                   label={t('contact.email')}
                 >
                   {contacts.email ? (
-                    <a href={`mailto:${contacts.email}`} className="hover:text-copper-700">
+                    <a href={`mailto:${contacts.email}`} className="hover:text-accent">
                       {contacts.email}
                     </a>
                   ) : (
@@ -106,7 +106,7 @@ function Contact() {
                           href={directionsUrl(contacts.geo)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-sm font-semibold text-copper-700 hover:text-copper-900"
+                          className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:text-accent-strong"
                         >
                           <Navigation aria-hidden className="size-4" />
                           {t('contact.directions')}
@@ -140,7 +140,7 @@ function Contact() {
                       href={whatsapp}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="hover:text-copper-700"
+                      className="hover:text-accent"
                     >
                       {contacts.whatsapp}
                       <span className="sr-only"> {t('common.newTab')}</span>
@@ -157,7 +157,7 @@ function Contact() {
                     href={social.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="underline decoration-copper-300 underline-offset-4 hover:text-copper-700"
+                    className="underline decoration-copper-300 underline-offset-4 hover:text-accent"
                   >
                     Companhia Ulemba
                     <span className="sr-only"> {t('common.newTab')}</span>
@@ -176,7 +176,7 @@ function Contact() {
             />
             <Reveal
               delay={100}
-              className="relative mt-10 border border-ink-200 bg-white p-6 sm:p-10"
+              className="relative mt-10 border border-line bg-surface p-6 sm:p-10"
             >
               <span aria-hidden className="absolute top-0 left-0 h-px w-24 bg-copper-500" />
               <span aria-hidden className="absolute top-0 left-0 h-24 w-px bg-copper-500" />
@@ -187,7 +187,7 @@ function Contact() {
       </Section>
 
       {/* Map */}
-      <section aria-label={t('contact.map')} className="relative border-t border-ink-200">
+      <section aria-label={t('contact.map')} className="relative border-t border-line">
         {contacts.geo ? (
           <>
             <iframe
@@ -200,12 +200,10 @@ function Contact() {
             {/* Address card over the map */}
             <div className="pointer-events-none absolute inset-x-0 bottom-6 sm:top-1/2 sm:bottom-auto sm:-translate-y-1/2">
               <Container>
-                <div className="pointer-events-auto max-w-sm border border-white/10 bg-ink-950/95 p-6 text-white shadow-2xl backdrop-blur">
-                  <p className="eyebrow text-[10px] text-copper-300">{t('contact.address')}</p>
+                <div className="pointer-events-auto max-w-sm border border-line bg-band/95 p-6 text-fg shadow-2xl backdrop-blur">
+                  <p className="eyebrow text-[10px] text-accent">{t('contact.address')}</p>
                   {contacts.address && (
-                    <p className="mt-2 leading-relaxed text-ink-200">
-                      {localize(contacts.address)}
-                    </p>
+                    <p className="mt-2 leading-relaxed text-fg-2">{localize(contacts.address)}</p>
                   )}
                   <Button
                     href={directionsUrl(contacts.geo)}
@@ -220,8 +218,8 @@ function Contact() {
             </div>
           </>
         ) : (
-          <div className="bg-blueprint flex h-72 flex-col items-center justify-center gap-3 bg-ink-950 px-4 text-center text-ink-400">
-            <MapPinned aria-hidden className="size-8 text-copper-400" strokeWidth={1.25} />
+          <div className="bg-blueprint flex h-72 flex-col items-center justify-center gap-3 bg-band px-4 text-center text-fg-subtle">
+            <MapPinned aria-hidden className="size-8 text-accent" strokeWidth={1.25} />
             <p>{t('contact.mapPending')}</p>
           </div>
         )}

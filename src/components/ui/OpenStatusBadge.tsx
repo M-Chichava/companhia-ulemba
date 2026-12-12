@@ -32,10 +32,10 @@ function OpenStatusBadge({
         open
           ? tone === 'dark'
             ? 'border-emerald-400/40 bg-emerald-400/10 text-emerald-300'
-            : 'border-emerald-600/30 bg-emerald-50 text-emerald-800'
+            : 'border-emerald-600/30 bg-emerald-50 text-emerald-800 dark:border-emerald-400/40 dark:bg-emerald-400/10 dark:text-emerald-300'
           : tone === 'dark'
             ? 'border-red-400/40 bg-red-400/10 text-red-300'
-            : 'border-red-600/30 bg-red-50 text-red-800',
+            : 'border-red-600/30 bg-red-50 text-red-800 dark:border-red-400/40 dark:bg-red-400/10 dark:text-red-300',
         className,
       )}
     >

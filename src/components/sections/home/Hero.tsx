@@ -15,7 +15,7 @@ function Hero() {
   const [first, ...rest] = localize(company.tagline).split(/(?<=\.)\s+/);
 
   return (
-    <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-ink-950 pt-28 pb-24 text-white">
+    <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-band pt-28 pb-24 text-fg">
       {/* Background layers */}
       <div
         aria-hidden
@@ -35,12 +35,12 @@ function Hero() {
       />
       <div
         aria-hidden
-        className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-linear-to-t from-ink-950 to-transparent"
+        className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-linear-to-t from-band to-transparent"
       />
 
       <Container className="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
         <div>
-          <p className="eyebrow rise flex items-center gap-3 text-copper-300" style={d(100)}>
+          <p className="eyebrow rise flex items-center gap-3 text-accent" style={d(100)}>
             <span aria-hidden className="relative flex size-2">
               <span className="absolute inset-0 rounded-full bg-copper-400 motion-safe:animate-ping" />
               <span className="relative size-2 rounded-full bg-copper-400" />
@@ -64,7 +64,7 @@ function Hero() {
           </h1>
 
           <p
-            className="rise mt-8 max-w-xl text-lg leading-relaxed text-ink-300 sm:text-xl"
+            className="rise mt-8 max-w-xl text-lg leading-relaxed text-fg-muted sm:text-xl"
             style={d(650)}
           >
             {localize(company.intro)}
@@ -74,7 +74,7 @@ function Hero() {
             <Button to={`${ROUTES.contact}?type=quote#contact-form`} size="lg" icon={ArrowRight}>
               {t('common.requestQuote')}
             </Button>
-            <Button to={ROUTES.businessAreas} size="lg" variant="outlineLight">
+            <Button to={ROUTES.businessAreas} size="lg" variant="outline">
               {t('home.hero.areas')}
             </Button>
           </div>
@@ -104,7 +104,7 @@ function Hero() {
 
       <a
         href="#overview"
-        className="fade-in absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 text-ink-400 transition-colors hover:text-copper-300"
+        className="fade-in absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 text-fg-subtle transition-colors hover:text-accent"
         style={d(1600)}
       >
         <span className="eyebrow text-[10px]">{t('home.hero.scroll')}</span>

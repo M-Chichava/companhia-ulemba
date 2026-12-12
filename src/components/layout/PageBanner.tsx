@@ -15,7 +15,7 @@ interface PageBannerProps {
 /** Dark banner for internal pages: blueprint grid, rotating rings echoing the logo, scan line. */
 function PageBanner({ title, subtitle, crumbs, index }: PageBannerProps) {
   return (
-    <section className="relative overflow-hidden bg-ink-950 pt-36 pb-20 text-white sm:pt-44 sm:pb-28">
+    <section className="relative overflow-hidden bg-band pt-36 pb-20 text-fg sm:pt-44 sm:pb-28">
       <div aria-hidden className="bg-blueprint absolute inset-0 motion-safe:animate-grid-pan" />
       <div
         aria-hidden
@@ -39,10 +39,10 @@ function PageBanner({ title, subtitle, crumbs, index }: PageBannerProps) {
       <Container className="relative">
         <Breadcrumbs items={crumbs ?? [{ label: title }]} />
         <div className="mt-8 flex items-baseline gap-5">
-          {index && <span className="font-mono text-sm text-copper-400">{index}</span>}
+          {index && <span className="font-mono text-sm text-accent">{index}</span>}
           <h1 className="text-4xl font-semibold sm:text-5xl lg:text-6xl">{title}</h1>
         </div>
-        {subtitle && <p className="mt-6 max-w-2xl text-lg text-ink-300 sm:text-xl">{subtitle}</p>}
+        {subtitle && <p className="mt-6 max-w-2xl text-lg text-fg-muted sm:text-xl">{subtitle}</p>}
         <div aria-hidden className="mt-12 flex items-center gap-3">
           <span className="h-px w-16 bg-copper-400" />
           <span className="h-px w-8 bg-copper-400/50" />

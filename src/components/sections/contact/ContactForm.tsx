@@ -130,11 +130,15 @@ function ContactForm({ initialType = 'general' }: { initialType?: 'general' | 'q
     return (
       <div
         role="status"
-        className="flex flex-col items-start border border-emerald-600/30 bg-emerald-50 p-8"
+        className="flex flex-col items-start border border-emerald-600/30 bg-emerald-50 p-8 dark:border-emerald-400/30 dark:bg-emerald-400/10"
       >
-        <CircleCheck aria-hidden className="size-10 text-emerald-700" strokeWidth={1.5} />
-        <h3 className="mt-5 text-2xl font-semibold text-ink-950">{t('form.success.title')}</h3>
-        <p className="mt-2 text-ink-700">{t('form.success.text')}</p>
+        <CircleCheck
+          aria-hidden
+          className="size-10 text-emerald-700 dark:text-emerald-400"
+          strokeWidth={1.5}
+        />
+        <h3 className="mt-5 text-2xl font-semibold text-fg">{t('form.success.title')}</h3>
+        <p className="mt-2 text-fg-2">{t('form.success.text')}</p>
         <Button variant="outline" className="mt-6" onClick={() => setStatus('idle')}>
           {t('form.success.again')}
         </Button>
@@ -152,7 +156,7 @@ function ContactForm({ initialType = 'general' }: { initialType?: 'general' | 'q
       {!configured && (
         <div
           role="note"
-          className="flex gap-4 border border-dashed border-amber-500 bg-amber-50 p-5 text-amber-900"
+          className="flex gap-4 border border-dashed border-amber-500 bg-amber-50 p-5 text-amber-900 dark:bg-amber-400/10 dark:text-amber-200"
         >
           <Settings aria-hidden className="mt-0.5 size-5 shrink-0" />
           <div>
@@ -186,7 +190,7 @@ function ContactForm({ initialType = 'general' }: { initialType?: 'general' | 'q
       {status === 'error' && (
         <div
           role="alert"
-          className="flex gap-4 border border-red-600/30 bg-red-50 p-5 text-red-900"
+          className="flex gap-4 border border-red-600/30 bg-red-50 p-5 text-red-900 dark:bg-red-400/10 dark:text-red-200"
         >
           <CircleAlert aria-hidden className="mt-0.5 size-5 shrink-0" />
           <div>
@@ -197,16 +201,16 @@ function ContactForm({ initialType = 'general' }: { initialType?: 'general' | 'q
       )}
 
       <fieldset>
-        <legend className="mb-3 text-sm font-medium text-ink-800">{t('form.type')}</legend>
-        <div className="grid grid-cols-2 border border-ink-200">
+        <legend className="mb-3 text-sm font-medium text-fg-2">{t('form.type')}</legend>
+        <div className="grid grid-cols-2 border border-line">
           {types.map((option) => (
             <label
               key={option.value}
               className={cn(
                 'relative cursor-pointer px-4 py-3 text-center text-sm font-medium transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-copper-500',
                 type === option.value
-                  ? 'bg-ink-950 text-white'
-                  : 'bg-white text-ink-700 hover:text-copper-700',
+                  ? 'bg-fg text-surface'
+                  : 'bg-surface text-fg-2 hover:text-accent',
               )}
             >
               <input type="radio" value={option.value} {...register('type')} className="sr-only" />
@@ -317,7 +321,7 @@ function ContactForm({ initialType = 'general' }: { initialType?: 'general' | 'q
       </div>
 
       <div>
-        <label className="flex cursor-pointer items-start gap-3 text-sm text-ink-700">
+        <label className="flex cursor-pointer items-start gap-3 text-sm text-fg-2">
           <input
             type="checkbox"
             aria-invalid={errors.consent ? true : undefined}
@@ -331,7 +335,7 @@ function ContactForm({ initialType = 'general' }: { initialType?: 'general' | 'q
           <p
             id="cf-consent-error"
             role="alert"
-            className="mt-1.5 flex items-center gap-1.5 text-sm text-red-700"
+            className="mt-1.5 flex items-center gap-1.5 text-sm text-red-700 dark:text-red-400"
           >
             <CircleAlert aria-hidden className="size-4 shrink-0" />
             {errors.consent.message}
@@ -340,7 +344,10 @@ function ContactForm({ initialType = 'general' }: { initialType?: 'general' | 'q
       </div>
 
       {errors.root && (
-        <p role="alert" className="flex items-center gap-1.5 text-sm text-red-700">
+        <p
+          role="alert"
+          className="flex items-center gap-1.5 text-sm text-red-700 dark:text-red-400"
+        >
           <CircleAlert aria-hidden className="size-4 shrink-0" />
           {errors.root.message}
         </p>

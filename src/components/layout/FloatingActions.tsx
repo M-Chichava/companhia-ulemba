@@ -29,7 +29,7 @@ function FloatingActions() {
         tabIndex={showTop ? 0 : -1}
         aria-hidden={!showTop}
         className={cn(
-          'flex size-11 items-center justify-center border border-white/15 bg-ink-950/90 text-white backdrop-blur transition-all duration-300 hover:border-copper-400 hover:text-copper-300',
+          'flex size-11 items-center justify-center border border-line-strong bg-band/90 text-fg backdrop-blur transition-all duration-300 hover:border-copper-400 hover:text-accent',
           showTop ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0',
         )}
       >

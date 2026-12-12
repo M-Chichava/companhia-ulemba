@@ -31,20 +31,20 @@ function Modal({ open, onClose, title, children, className }: ModalProps) {
       onClick={(e) => e.target === e.currentTarget && onClose()}
       aria-labelledby="modal-title"
       className={cn(
-        'm-auto max-h-[90vh] w-[min(64rem,calc(100%-2rem))] overflow-hidden border border-white/10 bg-ink-950 p-0 text-ink-200 backdrop:bg-ink-950/80 backdrop:backdrop-blur-sm',
+        'm-auto max-h-[90vh] w-[min(64rem,calc(100%-2rem))] overflow-hidden border border-line bg-band p-0 text-fg-2 backdrop:bg-band/80 backdrop:backdrop-blur-sm',
         className,
       )}
     >
       {open && (
         <div className="flex max-h-[90vh] flex-col">
-          <div className="flex items-start justify-between gap-4 border-b border-white/10 px-6 py-4">
-            <h2 id="modal-title" className="text-xl font-semibold text-white">
+          <div className="flex items-start justify-between gap-4 border-b border-line px-6 py-4">
+            <h2 id="modal-title" className="text-xl font-semibold text-fg">
               {title}
             </h2>
             <button
               type="button"
               onClick={onClose}
-              className="-mr-2 p-2 text-ink-300 transition-colors hover:text-copper-300"
+              className="-mr-2 p-2 text-fg-muted transition-colors hover:text-accent"
             >
               <X aria-hidden className="size-5" />
               <span className="sr-only">{t('common.close')}</span>

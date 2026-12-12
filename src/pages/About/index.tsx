@@ -76,8 +76,8 @@ function About() {
               eyebrow={t('about.intro.eyebrow')}
               title={t('about.intro.title')}
             />
-            <Reveal delay={100} className="mt-6 space-y-4 text-lg leading-relaxed text-ink-600">
-              <p className="font-display text-xl text-ink-900">{localize(company.intro)}</p>
+            <Reveal delay={100} className="mt-6 space-y-4 text-lg leading-relaxed text-fg-muted">
+              <p className="font-display text-xl text-fg">{localize(company.intro)}</p>
               {company.overview.map((p, i) => (
                 <p key={i}>{localize(p)}</p>
               ))}
@@ -99,14 +99,14 @@ function About() {
             eyebrow={t('about.history.eyebrow')}
             title={t('about.history.title')}
           />
-          <Reveal delay={100} className="space-y-4 text-lg leading-relaxed text-ink-600">
+          <Reveal delay={100} className="space-y-4 text-lg leading-relaxed text-fg-muted">
             {company.history ? (
               company.history.map((p, i) => <p key={i}>{localize(p)}</p>)
             ) : (
-              <div className="flex items-start gap-4 border border-dashed border-ink-300 bg-white p-6">
+              <div className="flex items-start gap-4 border border-dashed border-line-strong bg-surface p-6">
                 <History
                   aria-hidden
-                  className="mt-1 size-6 shrink-0 text-copper-600"
+                  className="mt-1 size-6 shrink-0 text-accent"
                   strokeWidth={1.5}
                 />
                 <p>{t('about.history.pending')}</p>
@@ -130,16 +130,16 @@ function About() {
             <div className="mt-14 grid gap-6 lg:grid-cols-2">
               {statements.map(({ key, label, icon: Icon, statement }, i) => (
                 <Reveal key={key} delay={i * 120}>
-                  <figure className="group relative h-full border border-white/10 bg-ink-900/60 p-8 lg:p-10">
+                  <figure className="group relative h-full border border-line bg-surface/60 p-8 lg:p-10">
                     <span
                       aria-hidden
                       className="corner-frame pointer-events-none absolute inset-0"
                     />
                     <div className="flex items-center gap-3">
-                      <Icon aria-hidden className="size-5 text-copper-400" />
-                      <figcaption className="eyebrow text-copper-300">{label}</figcaption>
+                      <Icon aria-hidden className="size-5 text-accent" />
+                      <figcaption className="eyebrow text-accent">{label}</figcaption>
                     </div>
-                    <blockquote className="mt-6 font-display text-xl leading-relaxed text-white sm:text-2xl">
+                    <blockquote className="mt-6 font-display text-xl leading-relaxed text-fg sm:text-2xl">
                       {localize(statement.text)}
                     </blockquote>
                   </figure>
@@ -149,7 +149,7 @@ function About() {
           )}
           {values.length > 0 && (
             <>
-              <h3 className="eyebrow mt-16 text-copper-300">{t('about.values')}</h3>
+              <h3 className="eyebrow mt-16 text-accent">{t('about.values')}</h3>
               <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
                 {values.map((value, i) => (
                   <Reveal as="li" key={value.id} delay={i * 100}>

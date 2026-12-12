@@ -27,9 +27,9 @@ const base =
 
 const variants: Record<Variant, string> = {
   primary: 'bg-copper-400 text-ink-950 hover:bg-copper-300',
-  outline: 'border border-ink-300 text-ink-900 hover:border-copper-600 hover:text-copper-700',
+  outline: 'border border-line-strong text-fg hover:border-copper-500 hover:text-accent',
   outlineLight: 'border border-white/25 text-white hover:border-copper-400 hover:text-copper-300',
-  text: 'text-copper-700 hover:text-copper-900',
+  text: 'text-accent hover:text-accent-strong',
 };
 
 const sizes: Record<Size, string> = {

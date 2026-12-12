@@ -31,7 +31,7 @@ function FilterGroup({
 }) {
   return (
     <fieldset>
-      <legend className="eyebrow mb-3 text-ink-500">{label}</legend>
+      <legend className="eyebrow mb-3 text-fg-subtle">{label}</legend>
       <div className="flex flex-wrap gap-2">
         {options.map((option) => {
           const active = option.value === value;
@@ -44,8 +44,8 @@ function FilterGroup({
               className={cn(
                 'border px-4 py-2 text-sm font-medium transition-colors duration-200',
                 active
-                  ? 'border-ink-950 bg-ink-950 text-white'
-                  : 'border-ink-200 bg-white text-ink-700 hover:border-copper-500 hover:text-copper-700',
+                  ? 'border-fg bg-fg text-surface'
+                  : 'border-line bg-surface text-fg-2 hover:border-copper-500 hover:text-accent',
               )}
             >
               {option.label}
@@ -108,7 +108,7 @@ function Projects() {
           />
         ) : (
           <>
-            <div className="flex flex-col gap-6 border-b border-ink-200 pb-8 lg:flex-row lg:items-end lg:justify-between">
+            <div className="flex flex-col gap-6 border-b border-line pb-8 lg:flex-row lg:items-end lg:justify-between">
               <div className="flex flex-col gap-6 sm:flex-row sm:gap-10">
                 <FilterGroup
                   label={t('projects.filter.category')}
@@ -123,7 +123,7 @@ function Projects() {
                   onChange={(v) => setFilter('status', v)}
                 />
               </div>
-              <p className="font-mono text-sm text-ink-500" aria-live="polite">
+              <p className="font-mono text-sm text-fg-subtle" aria-live="polite">
                 {String(filtered.length).padStart(2, '0')} {t('projects.results')}
               </p>
             </div>

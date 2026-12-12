@@ -32,7 +32,7 @@ export function CompanyOverview() {
             eyebrow={t('home.overview.eyebrow')}
             title={t('home.overview.title')}
           />
-          <Reveal delay={100} className="mt-6 space-y-4 text-lg leading-relaxed text-ink-600">
+          <Reveal delay={100} className="mt-6 space-y-4 text-lg leading-relaxed text-fg-muted">
             {company.overview.map((p, i) => (
               <p key={i}>{localize(p)}</p>
             ))}
@@ -47,8 +47,8 @@ export function CompanyOverview() {
         <Reveal delay={150} className="group relative">
           <ImageFrame image={company.images.overview} className="aspect-4/3" />
           <span aria-hidden className="corner-frame pointer-events-none absolute -inset-3" />
-          <div className="absolute -bottom-6 left-6 max-w-xs border border-white/10 bg-ink-950 p-5 text-white shadow-xl sm:-right-6 sm:left-auto">
-            <p className="eyebrow text-[10px] text-copper-300">{t('areas.primary')}</p>
+          <div className="absolute -bottom-6 left-6 max-w-xs border border-line bg-band p-5 text-fg shadow-xl sm:-right-6 sm:left-auto">
+            <p className="eyebrow text-[10px] text-accent">{t('areas.primary')}</p>
             <p className="mt-2 font-display text-lg font-semibold">
               {localize(businessAreas[0].title)}
             </p>
@@ -74,7 +74,7 @@ export function FeaturedAreas() {
           title={t('home.areas.title')}
         />
         <Reveal>
-          <Button to={ROUTES.businessAreas} variant="outlineLight" icon={ArrowRight}>
+          <Button to={ROUTES.businessAreas} variant="outline" icon={ArrowRight}>
             {t('common.viewAll')}
           </Button>
         </Reveal>
@@ -99,7 +99,7 @@ export function FeaturedAreas() {
                 area.href && (
                   <Link
                     to={area.href}
-                    className="inline-flex items-center gap-2 font-semibold text-copper-300 hover:text-copper-200"
+                    className="inline-flex items-center gap-2 font-semibold text-accent hover:text-accent-strong"
                   >
                     {t('areas.explore')}
                     <ArrowUpRight aria-hidden className="size-4" />
@@ -110,9 +110,9 @@ export function FeaturedAreas() {
           </Reveal>
         ))}
         <Reveal as="li" delay={areas.length * 100}>
-          <div className="flex h-full flex-col justify-center border border-dashed border-white/15 p-7 text-ink-400">
-            <Plus aria-hidden className="size-8 text-copper-400" strokeWidth={1.25} />
-            <h3 className="mt-5 text-lg font-semibold text-white">{t('areas.expansion.title')}</h3>
+          <div className="flex h-full flex-col justify-center border border-dashed border-line-strong p-7 text-fg-subtle">
+            <Plus aria-hidden className="size-8 text-accent" strokeWidth={1.25} />
+            <h3 className="mt-5 text-lg font-semibold text-fg">{t('areas.expansion.title')}</h3>
             <p className="mt-2 text-sm leading-relaxed">{t('areas.expansion.text')}</p>
           </div>
         </Reveal>
