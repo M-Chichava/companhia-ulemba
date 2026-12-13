@@ -14,7 +14,9 @@ import Section from '@/components/ui/Section';
 import SectionHeading from '@/components/ui/SectionHeading';
 import { social, whatsappUrl } from '@/config/social';
 import { contacts } from '@/data/contacts';
+import { useConsent } from '@/hooks/useConsent';
 import { useLanguage } from '@/hooks/useLanguage';
+import { grantCategory } from '@/services/consent';
 import { directionsUrl, mapEmbedUrl } from '@/utils/maps';
 
 function InfoRow({
@@ -43,6 +45,7 @@ function Contact() {
   const { t, localize, language } = useLanguage();
   const [params] = useSearchParams();
   const { hash } = useLocation();
+  const consent = useConsent();
   const whatsapp = whatsappUrl(t('common.whatsappMessage'));
   const iconClass = 'size-5';
 
@@ -190,13 +193,28 @@ function Contact() {
       <section aria-label={t('contact.map')} className="relative border-t border-line">
         {contacts.geo ? (
           <>
-            <iframe
-              src={mapEmbedUrl(contacts.geo, language)}
-              title={t('contact.map')}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="block h-[28rem] w-full grayscale-[40%]"
-            />
+            {consent?.maps ? (
+              <iframe
+                src={mapEmbedUrl(contacts.geo, language)}
+                title={t('contact.map')}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="block h-[28rem] w-full grayscale-[40%]"
+              />
+            ) : (
+              // Google Maps sets third-party cookies: load only with consent.
+              <div className="bg-blueprint flex h-[28rem] items-start bg-band pt-10 sm:items-center sm:pt-0">
+                <Container className="flex justify-center sm:justify-end">
+                  <div className="flex max-w-sm flex-col items-center gap-4 text-center text-fg-muted">
+                    <MapPinned aria-hidden className="size-8 text-accent" strokeWidth={1.25} />
+                    <p className="text-sm">{t('contact.mapConsent.text')}</p>
+                    <Button variant="outline" onClick={() => grantCategory('maps')}>
+                      {t('contact.mapConsent.load')}
+                    </Button>
+                  </div>
+                </Container>
+              </div>
+            )}
             {/* Address card over the map */}
             <div className="pointer-events-none absolute inset-x-0 bottom-6 sm:top-1/2 sm:bottom-auto sm:-translate-y-1/2">
               <Container>

@@ -1,6 +1,6 @@
 /**
- * Google Analytics 4 (gtag.js), loaded only after the visitor consents.
- * The measurement ID comes from VITE_GA_MEASUREMENT_ID; without it nothing loads.
+ * Google Analytics 4 (gtag.js) or Google Tag Manager, loaded only after the visitor
+ * accepts statistics cookies (see services/consent.ts).
  */
 declare global {
   interface Window {
@@ -8,36 +8,6 @@ declare global {
     gtag?: (...args: unknown[]) => void;
   }
 }
-
-export type Consent = 'granted' | 'denied';
-
-const CONSENT_KEY = 'ulemba.analytics-consent';
-/** Fired to reopen the consent banner (footer link). */
-export const OPEN_CONSENT_EVENT = 'ulemba:open-consent';
-/** Fired after the visitor changes their choice. */
-export const CONSENT_CHANGED_EVENT = 'ulemba:consent-changed';
-
-export function getConsent(): Consent | null {
-  try {
-    const value = localStorage.getItem(CONSENT_KEY);
-    return value === 'granted' || value === 'denied' ? value : null;
-  } catch {
-    return null;
-  }
-}
-
-export function setConsent(consent: Consent): void {
-  try {
-    localStorage.setItem(CONSENT_KEY, consent);
-  } catch {
-    // Not persisted; the banner asks again on the next visit.
-  }
-  if (consent === 'denied') revokeAnalytics();
-  window.dispatchEvent(new Event(CONSENT_CHANGED_EVENT));
-}
-
-/** Headless browsers (prerendering, automated tests) are never tracked. */
-export const isAutomated = () => navigator.webdriver === true;
 
 /** A Google Tag Manager container ("GTM-…") or a GA4 measurement ID ("G-…"). */
 export const isTagManager = (id: string) => id.startsWith('GTM-');
@@ -91,7 +61,7 @@ export function trackPageView(id: string): void {
 }
 
 /** Stop collection and remove the GA cookies. */
-function revokeAnalytics(): void {
+export function revokeAnalytics(): void {
   window.gtag?.('consent', 'update', { analytics_storage: 'denied' });
   const host = window.location.hostname;
   for (const cookie of document.cookie.split(';')) {

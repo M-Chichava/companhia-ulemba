@@ -6,6 +6,8 @@ export const ROUTES = {
   materials: '/construction-materials',
   projects: '/projects',
   contact: '/contact',
+  privacy: '/privacy-policy',
+  cookies: '/cookie-policy',
 } as const;
 
 export type RouteKey = keyof typeof ROUTES;

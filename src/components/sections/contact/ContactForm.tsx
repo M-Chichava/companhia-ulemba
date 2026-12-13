@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router';
 import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -10,6 +11,7 @@ import { whatsappUrl } from '@/config/social';
 import { contacts } from '@/data/contacts';
 import { materialCategories } from '@/data/materials';
 import { useLanguage } from '@/hooks/useLanguage';
+import { ROUTES } from '@/routes/paths';
 import { isContactFormConfigured, submitContactForm } from '@/services/contact';
 import { visible } from '@/utils/content';
 import { cn } from '@/utils/cn';
@@ -329,7 +331,18 @@ function ContactForm({ initialType = 'general' }: { initialType?: 'general' | 'q
             className="mt-0.5 size-4 shrink-0 accent-copper-600"
             {...register('consent')}
           />
-          {t('form.consent')}
+          <span>
+            {t('form.consent')}{' '}
+            <Link
+              to={ROUTES.privacy}
+              target="_blank"
+              rel="noopener"
+              className="font-semibold text-accent underline-offset-4 hover:underline"
+            >
+              {t('form.consentPrivacy')}
+              <span className="sr-only"> {t('common.newTab')}</span>
+            </Link>
+          </span>
         </label>
         {errors.consent && (
           <p

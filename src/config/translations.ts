@@ -13,6 +13,8 @@ export const translations = {
   'nav.materials': { pt: 'Materiais de Construção', en: 'Construction Materials' },
   'nav.projects': { pt: 'Projectos', en: 'Projects' },
   'nav.contact': { pt: 'Contactos', en: 'Contact' },
+  'nav.privacy': { pt: 'Política de Privacidade', en: 'Privacy Policy' },
+  'nav.cookies': { pt: 'Política de Cookies', en: 'Cookie Policy' },
 
   // Common
   'common.skipToContent': { pt: 'Saltar para o conteúdo', en: 'Skip to content' },
@@ -36,15 +38,48 @@ export const translations = {
     en: 'Hello, I would like more information about your services.',
   },
   'common.newTab': { pt: '(abre num novo separador)', en: '(opens in a new tab)' },
+  'help.title': { pt: 'Como podemos ajudar?', en: 'How can we help?' },
+  'help.cta': { pt: 'Fale connosco!', en: 'Talk to us!' },
+  'help.whatsapp': { pt: 'Conversar no WhatsApp', en: 'Chat on WhatsApp' },
+  'help.call': { pt: 'Ligar', en: 'Call' },
+  'help.email': { pt: 'Enviar email', en: 'Send an email' },
+  'help.form': { pt: 'Formulário de contacto', en: 'Contact form' },
+  'help.formHint': { pt: 'Informações e cotações', en: 'Information and quotes' },
   'theme.toLight': { pt: 'Mudar para modo claro', en: 'Switch to light mode' },
   'theme.toDark': { pt: 'Mudar para modo escuro', en: 'Switch to dark mode' },
-  'consent.title': { pt: 'Privacidade e estatísticas', en: 'Privacy and statistics' },
+  'consent.title': { pt: 'Cookies', en: 'Cookies' },
   'consent.text': {
-    pt: 'Utilizamos o Google Analytics para perceber como o site é usado e melhorá-lo. Só activamos estes cookies com a sua autorização.',
-    en: 'We use Google Analytics to understand how the site is used and improve it. These cookies are only enabled with your permission.',
+    pt: 'Os cookies ajudam-nos a dar-lhe uma melhor experiência digital. No site da Companhia Ulemba utilizamos cookies estritamente necessários para memorizar as suas preferências (idioma, modo claro ou escuro e as suas escolhas de cookies) e, apenas com a sua autorização, cookies do Google Analytics para recolher dados estatísticos que nos ajudam a optimizar o site, e o Google Maps para lhe mostrar a nossa localização. Não utilizamos cookies de publicidade.',
+    en: 'Cookies help us give you a better digital experience. On the Companhia Ulemba website we use strictly necessary cookies to remember your preferences (language, light or dark mode and your cookie choices) and, only with your permission, Google Analytics cookies to collect statistics that help us improve the site, and Google Maps to show you where we are. We do not use advertising cookies.',
   },
-  'consent.accept': { pt: 'Aceitar', en: 'Accept' },
-  'consent.decline': { pt: 'Recusar', en: 'Decline' },
+  'consent.choice': {
+    pt: 'Clique em «Aceitar cookies» se concordar com a utilização de cookies de acordo com a nossa Política de Cookies. Em alternativa, clique em «Configurar cookies» para consultar as descrições detalhadas dos tipos de cookies e gerir as suas preferências, ou em «Rejeitar cookies» para utilizar apenas os estritamente necessários.',
+    en: 'Click "Accept cookies" if you agree to the use of cookies in accordance with our Cookie Policy. Alternatively, click "Configure cookies" to read detailed descriptions of each type of cookie and manage your preferences, or "Reject cookies" to use only the strictly necessary ones.',
+  },
+  'consent.cookiePolicyLead': { pt: 'Veja mais detalhes na nossa', en: 'See more details in our' },
+  'consent.cookiePolicyLink': { pt: 'política de cookies', en: 'cookie policy' },
+  'consent.privacyLead': {
+    pt: 'Ou veja que dados pessoais recolhemos e como os tratamos na nossa',
+    en: 'Or see what personal data we collect and how we process it in our',
+  },
+  'consent.privacyLink': { pt: 'política de privacidade', en: 'privacy policy' },
+  'consent.configure': { pt: 'Configurar cookies', en: 'Configure cookies' },
+  'consent.acceptAll': { pt: 'Aceitar cookies', en: 'Accept cookies' },
+  'consent.rejectAll': { pt: 'Rejeitar cookies', en: 'Reject cookies' },
+  'consent.save': { pt: 'Guardar preferências', en: 'Save preferences' },
+  'consent.settingsText': {
+    pt: 'Escolha os tipos de cookies que autoriza. Os estritamente necessários estão sempre activos. Pode alterar a sua escolha a qualquer momento em «Preferências de cookies», no rodapé do site.',
+    en: 'Choose which types of cookies you allow. Strictly necessary cookies are always on. You can change your choice at any time under "Cookie preferences" in the site footer.',
+  },
+  'consent.alwaysOn': { pt: 'Sempre activos', en: 'Always on' },
+  'consent.details': { pt: 'Ver cookies', en: 'View cookies' },
+  'consent.col.name': { pt: 'Nome', en: 'Name' },
+  'consent.col.provider': { pt: 'Fornecedor', en: 'Provider' },
+  'consent.col.purpose': { pt: 'Finalidade', en: 'Purpose' },
+  'consent.col.duration': { pt: 'Duração', en: 'Duration' },
+  'consent.col.kind': { pt: 'Tipo', en: 'Type' },
+  'consent.kind.cookie': { pt: 'Cookie', en: 'Cookie' },
+  'consent.kind.local': { pt: 'Armazenamento local', en: 'Local storage' },
   'consent.settings': { pt: 'Preferências de cookies', en: 'Cookie preferences' },
   'language.switch': { pt: 'Mudar idioma', en: 'Change language' },
 
@@ -55,6 +90,22 @@ export const translations = {
   'footer.nuit': { pt: 'NUIT', en: 'Tax ID (NUIT)' },
   'footer.registry': { pt: 'Registo Comercial', en: 'Commercial Registry' },
   'footer.rights': { pt: 'Todos os direitos reservados.', en: 'All rights reserved.' },
+
+  'footer.legal': { pt: 'Informação legal', en: 'Legal information' },
+
+  // Legal pages
+  'legal.privacy.banner': {
+    pt: 'Como recolhemos, utilizamos e protegemos os seus dados pessoais.',
+    en: 'How we collect, use and protect your personal data.',
+  },
+  'legal.cookies.banner': {
+    pt: 'Que cookies utilizamos, para que servem e como gerir as suas preferências.',
+    en: 'Which cookies we use, what they are for and how to manage your preferences.',
+  },
+  'legal.updated': { pt: 'Última actualização', en: 'Last updated' },
+  'legal.contents': { pt: 'Nesta página', en: 'On this page' },
+  'legal.seeAlso': { pt: 'Consulte também', en: 'See also' },
+  'legal.headOffice': { pt: 'Sede', en: 'Head office' },
 
   // Home
   'home.hero.eyebrow': {
@@ -235,6 +286,11 @@ export const translations = {
     en: 'The map will be shown once the exact location is confirmed.',
   },
   'contact.directions': { pt: 'Obter direcções', en: 'Get directions' },
+  'contact.mapConsent.text': {
+    pt: 'O mapa é fornecido pelo Google Maps. Ao carregá-lo, a Google recebe o seu endereço IP e pode definir cookies.',
+    en: 'The map is provided by Google Maps. When it loads, Google receives your IP address and may set cookies.',
+  },
+  'contact.mapConsent.load': { pt: 'Carregar mapa', en: 'Load map' },
   'contact.form.eyebrow': { pt: 'Formulário', en: 'Form' },
   'contact.form.title': { pt: 'Envie-nos uma mensagem', en: 'Send us a message' },
 
@@ -259,6 +315,7 @@ export const translations = {
     pt: 'Autorizo a Companhia Ulemba a utilizar estes dados para responder ao meu pedido.',
     en: 'I authorise Companhia Ulemba to use this data to respond to my request.',
   },
+  'form.consentPrivacy': { pt: 'Ver a Política de Privacidade', en: 'Read the Privacy Policy' },
   'form.optional': { pt: 'opcional', en: 'optional' },
   'form.submit': { pt: 'Enviar mensagem', en: 'Send message' },
   'form.submitQuote': { pt: 'Pedir cotação', en: 'Request quote' },

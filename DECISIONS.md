@@ -59,6 +59,16 @@ change (single-page app). Nothing loads and no banner shows unless `VITE_GA_MEAS
 and headless browsers (prerendering) are never tracked. Opt-in is the conservative choice for
 Mozambican and EU visitors alike.
 
+**D-14 — Cookie dialog by category, plus Privacy and Cookie Policy pages.** The first visit opens a
+modal (Configurar / Rejeitar / Aceitar cookies) that links to `/cookie-policy` and
+`/privacy-policy`; the policy pages themselves never show it, so they can be read first. Settings
+are per category: strictly necessary (always on: language, theme, the choice itself), statistics
+(Google Analytics) and external content (the Google Maps embed, which sets Google cookies — the
+Contact page shows a "Carregar mapa" placeholder until allowed). The choice is stored as JSON in
+`ulemba.cookie-consent`; the first-release key `ulemba.analytics-consent` is removed, so earlier
+visitors are asked once more. Policy text lives in `src/data/legal.ts`, describes only what the
+site actually does and must be reviewed by a legal adviser.
+
 ## Blockers / pending from client
 
 - Hosting type and access (Apache/cPanel assumed for `.htaccess`), production domain.

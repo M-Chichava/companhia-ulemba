@@ -60,4 +60,7 @@ and must be removed.
 - [ ] Production domain → `VITE_SITE_URL`
 - [ ] Hosting access and type
 - [ ] Form service account → `VITE_CONTACT_FORM_ENDPOINT`
-- [ ] Google Analytics ID + cookie-consent decision (optional)
+- [x] Google Analytics ID + cookie-consent decision
+- [ ] Legal review of the Privacy Policy and Cookie Policy (`src/data/legal.ts`): legal basis
+      cited (Constitution; Law 3/2017, Electronic Transactions), retention periods, and the form
+      service named once it is chosen. Update `LEGAL_UPDATED_AT` after any change.

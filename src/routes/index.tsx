@@ -26,6 +26,8 @@ export const router = createBrowserRouter(
         { path: ROUTES.materials, lazy: page(() => import('@/pages/Materials')) },
         { path: ROUTES.projects, lazy: page(() => import('@/pages/Projects')) },
         { path: ROUTES.contact, lazy: page(() => import('@/pages/Contact')) },
+        { path: ROUTES.privacy, lazy: page(() => import('@/pages/PrivacyPolicy')) },
+        { path: ROUTES.cookies, lazy: page(() => import('@/pages/CookiePolicy')) },
         ...legacyRedirects,
         { path: '*', lazy: page(() => import('@/pages/NotFound')) },
       ],

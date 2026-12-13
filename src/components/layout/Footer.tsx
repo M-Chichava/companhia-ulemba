@@ -10,8 +10,11 @@ import { social } from '@/config/social';
 import { company } from '@/data/company';
 import { contacts } from '@/data/contacts';
 import { useLanguage } from '@/hooks/useLanguage';
-import { OPEN_CONSENT_EVENT } from '@/services/analytics';
+import { ROUTES } from '@/routes/paths';
+import { openConsentSettings } from '@/services/consent';
 import { assetUrl } from '@/utils/asset';
+
+const legalLink = 'underline-offset-4 transition-colors hover:text-accent hover:underline';
 
 function Footer() {
   const { t, localize } = useLanguage();
@@ -104,23 +107,35 @@ function Footer() {
       </Container>
 
       <div className="relative border-t border-line">
-        <Container className="flex flex-col gap-2 py-6 text-sm text-fg-subtle sm:flex-row sm:justify-between">
-          <p>
-            © {new Date().getFullYear()} {company.legal.name}. {t('footer.rights')}
-          </p>
-          {(site.gtmId || site.gaMeasurementId) && (
-            <button
-              type="button"
-              onClick={() => window.dispatchEvent(new Event(OPEN_CONSENT_EVENT))}
-              className="text-left underline-offset-4 hover:text-accent hover:underline"
-            >
-              {t('consent.settings')}
-            </button>
-          )}
-          <p className="font-mono text-xs">
-            {t('footer.nuit')}: {company.legal.nuit} · {t('footer.registry')}:{' '}
-            {company.legal.commercialRegistry}
-          </p>
+        <Container className="flex flex-col gap-4 py-6 text-sm text-fg-subtle lg:flex-row lg:items-center lg:justify-between">
+          <div className="space-y-1">
+            <p>
+              © {new Date().getFullYear()} {company.legal.name}. {t('footer.rights')}
+            </p>
+            <p className="font-mono text-xs">
+              {t('footer.nuit')}: {company.legal.nuit} · {t('footer.registry')}:{' '}
+              {company.legal.commercialRegistry}
+            </p>
+          </div>
+          <nav aria-label={t('footer.legal')}>
+            <ul className="flex flex-wrap gap-x-6 gap-y-2">
+              <li>
+                <Link to={ROUTES.privacy} className={legalLink}>
+                  {t('nav.privacy')}
+                </Link>
+              </li>
+              <li>
+                <Link to={ROUTES.cookies} className={legalLink}>
+                  {t('nav.cookies')}
+                </Link>
+              </li>
+              <li>
+                <button type="button" onClick={openConsentSettings} className={legalLink}>
+                  {t('consent.settings')}
+                </button>
+              </li>
+            </ul>
+          </nav>
         </Container>
       </div>
     </footer>

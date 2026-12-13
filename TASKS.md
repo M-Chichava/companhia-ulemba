@@ -144,6 +144,7 @@ Legend: `[x]` done and validated · `[~]` partially done / waiting on client · 
 - [x] T108 — Implement route-level code splitting
 - [x] T109 — Prerender all pages at build time (DECISIONS.md D-09)
 - [x] T110 — Configure Google Analytics (GA4 G-86XLYK3S8W, opt-in consent banner)
+- [x] T110a — Cookie dialog with per-category settings; Privacy Policy and Cookie Policy pages (D-14)
 
 ## EPIC 12 — Accessibility and Quality Assurance
 

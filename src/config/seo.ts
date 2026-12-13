@@ -53,6 +53,20 @@ export const PAGE_SEO: Record<RouteKey | 'notFound', PageSeo> = {
       en: 'Contact Companhia Ulemba or request a quote for construction materials.',
     },
   },
+  privacy: {
+    title: { pt: 'Política de Privacidade', en: 'Privacy Policy' },
+    description: {
+      pt: 'Como a Companhia Ulemba recolhe, utiliza e protege os seus dados pessoais, e como pode exercer os seus direitos.',
+      en: 'How Companhia Ulemba collects, uses and protects your personal data, and how you can exercise your rights.',
+    },
+  },
+  cookies: {
+    title: { pt: 'Política de Cookies', en: 'Cookie Policy' },
+    description: {
+      pt: 'Que cookies utiliza o site da Companhia Ulemba, para que servem e como gerir as suas preferências.',
+      en: 'Which cookies the Companhia Ulemba website uses, what they are for and how to manage your preferences.',
+    },
+  },
   notFound: {
     title: { pt: 'Página não encontrada', en: 'Page not found' },
     description: {
