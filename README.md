@@ -134,6 +134,10 @@ The build output (`dist/`) is a static site and can be hosted anywhere.
 fallback, legacy URL redirects, security headers and caching. If the form service is not Formspree,
 add its domain to `connect-src` in the Content-Security-Policy.
 
+**GitHub Pages**: `.github/workflows/deploy.yml` builds and publishes on every push to the
+dedicated `pages` branch (pushes to `main` do not deploy). To publish the current `main`:
+`git push origin main:pages`. The workflow can also be run by hand from the Actions tab.
+
 **Nginx**: use `try_files $uri /index.html;` and port the headers from `.htaccess`.
 **Netlify / Vercel / Cloudflare Pages**: configure a SPA rewrite of `/*` to `/index.html`.
 

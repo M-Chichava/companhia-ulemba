@@ -1,8 +1,10 @@
 name: Deploy to GitHub Pages
 
+# Deploys only from the dedicated `pages` branch; pushes to main do not publish.
+# To publish: git push origin main:pages
 on:
   push:
-    branches: [main]
+    branches: [pages]
   workflow_dispatch:
 
 permissions:
