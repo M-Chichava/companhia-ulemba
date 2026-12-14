@@ -29,16 +29,13 @@ no visual marker, hidden in production). Confirm, edit or reject each, then set
 
 ## Company information
 
-- [ ] Final **company profile PDF** without placeholders → then set the `company-profile` entry in
-      `data/documents.ts` to `published` (it is already in `public/files/`)
+- [ ] Final **company profile PDF** without placeholders → then set `profilePdf` in
+      `data/company.ts` to `published` (it is already in `public/files/`)
 - [ ] Detailed timeline: yard installation, investments, milestones (profile §4)
 - [ ] Corporate commitments (3) — **draft**
 - [ ] Corporate objectives "Diversificar" and "Excelência operacional" — **draft**
-- [ ] Partnership areas (resellers, contractors, suppliers, institutions) — **draft**
-      (`data/partnerships.ts`)
 - [ ] Names/logos of reference clients and partners, **with their authorisation**
       (`data/company.ts` → `partners`)
-- [ ] Certificates, licences, test reports — only with the documents themselves (`data/documents.ts`)
 
 ## Products — `data/materials.ts`
 
@@ -49,17 +46,12 @@ no visual marker, hidden in production). Confirm, edit or reject each, then set
 ## Projects — `data/projects.ts`
 
 For each project supplied: name, location, year, product supplied (blocks/pavers), quantity (if
-disclosable), photos and permission to publish the client's name. The two `[Exemplo]` entries are
-demo data and must be removed.
+disclosable), photos and permission to publish the client's name. Until the first one is
+published, the Projects page and sections stay hidden.
 
-## News, tenders, careers, videos
+## Videos
 
-- [ ] News items (date, title, summary, text, photo) — `data/news.ts`
-- [ ] Tenders (reference, public/private, title, summary, dates, PDF) — `data/tenders.ts`
-- [ ] Job openings (reference, title, location, type, deadline, description) — `data/careers.ts`
-- [ ] Which email receives applications? (currently `companhiaulemba@gmail.com`)
 - [ ] Videos (MP4 + still image) — `data/gallery.ts` → `galleryVideos`
-- Remove the `[Exemplo]` drafts in each file once real entries exist.
 
 ## Images — `public/images/`
 
@@ -74,5 +66,4 @@ demo data and must be removed.
 - [x] Google Analytics ID + cookie-consent decision
 - [ ] Legal review of the Privacy Policy and Cookie Policy (`src/data/legal.ts`): legal basis
       cited (Constitution; Law 3/2017, Electronic Transactions), retention periods, and the form
-      service named once it is chosen. The policy should also cover CVs received by email
-      (recruitment) and tender correspondence. Update `LEGAL_UPDATED_AT` after any change.
+      service named once it is chosen. Update `LEGAL_UPDATED_AT` after any change.

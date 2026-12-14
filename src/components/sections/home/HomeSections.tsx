@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, FolderOpen, Plus } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Plus } from 'lucide-react';
 import { Link } from 'react-router';
 import Button from '@/components/ui/Button';
 import FeatureCard from '@/components/ui/FeatureCard';
@@ -6,14 +6,11 @@ import ImageFrame from '@/components/ui/ImageFrame';
 import Reveal from '@/components/ui/Reveal';
 import Section from '@/components/ui/Section';
 import SectionHeading from '@/components/ui/SectionHeading';
-import EmptyState from '@/components/sections/EmptyState';
-import NewsCard from '@/components/sections/news/NewsCard';
 import ProjectList from '@/components/sections/projects/ProjectList';
 import Gallery from '@/components/ui/Gallery';
 import { businessAreas } from '@/data/business-areas';
 import { company } from '@/data/company';
 import { galleryImages } from '@/data/gallery';
-import { latestNews } from '@/data/news';
 import { projects } from '@/data/projects';
 import { materialCategories } from '@/data/materials';
 import { useLanguage } from '@/hooks/useLanguage';
@@ -188,42 +185,12 @@ export function GalleryTeaser() {
   );
 }
 
-export function LatestNews() {
-  const { t } = useLanguage();
-  const items = latestNews().slice(0, 3);
-  if (items.length === 0) return null;
-
-  return (
-    <Section labelledBy="news-teaser-title">
-      <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-        <SectionHeading
-          index="06"
-          id="news-teaser-title"
-          eyebrow={t('home.news.eyebrow')}
-          title={t('home.news.title')}
-        />
-        <Reveal>
-          <Button to={ROUTES.news} variant="outline" icon={ArrowRight}>
-            {t('common.viewAll')}
-          </Button>
-        </Reveal>
-      </div>
-      <ul className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {items.map((item, i) => (
-          <Reveal as="li" key={item.id} delay={i * 100}>
-            <NewsCard item={item} />
-          </Reveal>
-        ))}
-      </ul>
-    </Section>
-  );
-}
-
 export function FeaturedProjects() {
   const { t } = useLanguage();
   const featured = visible(projects)
     .filter((p) => p.featured)
     .slice(0, 3);
+  if (featured.length === 0) return null;
 
   return (
     <Section tone="muted" labelledBy="projects-title">
@@ -234,24 +201,14 @@ export function FeaturedProjects() {
           eyebrow={t('home.projects.eyebrow')}
           title={t('home.projects.title')}
         />
-        {featured.length > 0 && (
-          <Reveal>
-            <Button to={ROUTES.projects} variant="outline" icon={ArrowRight}>
-              {t('common.viewAll')}
-            </Button>
-          </Reveal>
-        )}
+        <Reveal>
+          <Button to={ROUTES.projects} variant="outline" icon={ArrowRight}>
+            {t('common.viewAll')}
+          </Button>
+        </Reveal>
       </div>
       <div className="mt-14">
-        {featured.length > 0 ? (
-          <ProjectList projects={featured} />
-        ) : (
-          <EmptyState
-            icon={FolderOpen}
-            title={t('projects.empty.title')}
-            text={t('projects.empty.text')}
-          />
-        )}
+        <ProjectList projects={featured} />
       </div>
     </Section>
   );
@@ -265,7 +222,7 @@ export function Differentiators() {
   return (
     <Section tone="dark" labelledBy="values-title">
       <SectionHeading
-        index="07"
+        index="06"
         id="values-title"
         tone="dark"
         eyebrow={t('home.values.eyebrow')}

@@ -3,7 +3,7 @@ import { ThemeContext, type Theme } from '@/hooks/theme-context';
 
 export const THEME_STORAGE_KEY = 'ulemba.theme';
 
-/** Saved choice, otherwise the system preference (same logic as public/theme-init.js). */
+/** Saved choice, otherwise light (same logic as public/theme-init.js). */
 function getInitialTheme(): Theme {
   try {
     const saved = localStorage.getItem(THEME_STORAGE_KEY);
@@ -11,7 +11,7 @@ function getInitialTheme(): Theme {
   } catch {
     // Storage unavailable.
   }
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  return 'light';
 }
 
 function ThemeProvider({ children }: { children: ReactNode }) {

@@ -10,7 +10,6 @@ import Section, { type Tone } from '@/components/ui/Section';
 import SectionHeading from '@/components/ui/SectionHeading';
 import { company } from '@/data/company';
 import { contacts } from '@/data/contacts';
-import { documents } from '@/data/documents';
 import { useLanguage } from '@/hooks/useLanguage';
 import type { IconLabel, TextBlock } from '@/types/content';
 import { assetUrl } from '@/utils/asset';
@@ -94,7 +93,7 @@ function About() {
   ].filter((s) => isVisible(s.statement));
   const values = visible(company.values);
   const message = visible(company.message);
-  const profile = visible(documents).find((d) => d.category === 'profile');
+  const profile = isVisible(company.profilePdf) ? company.profilePdf : null;
   const partners = company.partners;
 
   const facts = [

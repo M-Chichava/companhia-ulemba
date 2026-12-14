@@ -22,13 +22,3 @@ export function formatDate(iso: string, language: Language): string {
     year: 'numeric',
   }).format(new Date(year, month - 1, day));
 }
-
-/** Today's date in Maputo as "YYYY-MM-DD" (the "en-CA" locale formats dates that way). */
-export function todayInMaputo(now = new Date()): string {
-  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Maputo' }).format(now);
-}
-
-/** Whether a deadline ("YYYY-MM-DD", inclusive) has passed, in Maputo time. */
-export function isPastDeadline(deadline: string, now = new Date()): boolean {
-  return deadline < todayInMaputo(now);
-}

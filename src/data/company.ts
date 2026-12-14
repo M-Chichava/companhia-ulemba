@@ -23,7 +23,7 @@ import {
   Warehouse,
   Wheat,
 } from 'lucide-react';
-import type { IconLabel, ImageAsset, Statement, TextBlock } from '@/types/content';
+import type { IconLabel, ImageAsset, Publishable, Statement, TextBlock } from '@/types/content';
 import type { Localized } from '@/types/i18n';
 
 /**
@@ -69,6 +69,8 @@ export const company: {
    * client's written permission (profile §11). Logos go in /public/images/partners/.
    */
   partners: { id: string; name: string; logo?: ImageAsset; url?: string }[];
+  /** Company profile for download, under /public (shown on About once published). */
+  profilePdf: Publishable & { file: string };
   images: { overview: ImageAsset | null; about: ImageAsset | null };
 } = {
   name: 'Companhia Ulemba',
@@ -454,6 +456,12 @@ export const company: {
 
   partners: [],
 
+  profilePdf: {
+    // Draft: the current PDF still has "A confirmar pela Administração" and "[inserir …]"
+    // placeholders. Publish once the client sends the final version.
+    status: 'draft',
+    file: '/files/companhia-ulemba-perfil-institucional.pdf',
+  },
   images: {
     overview: {
       src: '/images/site/block-yard.webp',

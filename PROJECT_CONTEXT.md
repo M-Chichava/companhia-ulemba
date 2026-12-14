@@ -58,14 +58,12 @@ React Hook Form + Zod · ESLint 10 + Prettier.
 | Construction Materials | `/construction-materials` | Categories, services, ordering process, quality, projects, quote CTA      |
 | Projects               | `/projects`               | Filters (category/status), modal, gallery, lightbox, empty states         |
 | Gallery                | `/gallery`                | Photo mosaic with category filter + lightbox; self-hosted videos          |
-| News                   | `/news`                   | Cards; `?item=<id>` opens the article in a modal                          |
-| Opportunities          | `/opportunities`          | Partnerships intro, partnership areas, links to tenders/careers           |
-| Tenders                | `/tenders`                | Public/private tenders, open/closed by deadline, documents, email queries |
-| Careers                | `/careers`                | Openings (apply by email), spontaneous applications                       |
-| Documents              | `/documents`              | Company details, profile PDF, certificates, licences                      |
 | Contact                | `/contact`                | Contacts, quote/contact form, WhatsApp, LinkedIn, map                     |
 | 404                    | `*`                       |                                                                           |
 
 Portuguese URLs from the brief (`/sobre-nos`, `/areas-de-negocio`, `/construcao-civil`,
-`/projectos`, `/contactos`, `/galeria`, `/noticias`, `/oportunidades`, `/concursos`, `/recrutamento`,
-`/documentos`) redirect to the English routes.
+`/projectos`, `/contactos`, `/galeria`) redirect to the English routes. Projects and Gallery are
+shown only when they have published content (D-17).
+
+News, opportunities and partnerships, tenders, recruitment and the documents area were removed at
+the client's request (D-18).

@@ -1,24 +1,42 @@
 import { fileURLToPath, URL } from 'node:url';
-import { defineConfig, loadEnv, type Plugin } from 'vite';
+import { defineConfig, loadEnv, runnerImport, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
-import { ROUTES } from './src/routes/paths.ts';
+import { ROUTES, type RouteKey } from './src/routes/paths.ts';
+
+const alias = { '@': fileURLToPath(new URL('./src', import.meta.url)) };
+
+/**
+ * Routes the app actually serves: pages without published content are left out, using the
+ * same rule as the app (src/config/availability.ts), evaluated with this build's mode and env.
+ */
+async function availableRoutes(mode: string): Promise<string[]> {
+  // Typed by hand: the node tsconfig cannot follow the app's "@/" imports.
+  const { module } = await runnerImport<{ isAvailable: (route: RouteKey) => boolean }>(
+    '/src/config/availability.ts',
+    { configFile: false, mode, resolve: { alias } },
+  );
+  return (Object.keys(ROUTES) as RouteKey[])
+    .filter((key) => module.isAvailable(key))
+    .map((key) => ROUTES[key]);
+}
 
 /**
  * Emits sitemap.xml and robots.txt at build time from the route list and
  * VITE_SITE_URL, so they never drift from the app's actual pages.
  */
-function seoFiles(siteUrl: string): Plugin {
+function seoFiles(siteUrl: string, mode: string): Plugin {
   return {
     name: 'seo-files',
     apply: 'build',
-    generateBundle() {
+    async generateBundle() {
+      const routes = await availableRoutes(mode);
       const base = siteUrl.replace(/\/$/, '');
       if (!base) {
         this.warn('VITE_SITE_URL is not set — sitemap.xml will not be generated.');
       } else {
         const today = new Date().toISOString().slice(0, 10);
-        const urls = Object.values(ROUTES)
+        const urls = routes
           .map((path) => `  <url><loc>${base}${path}</loc><lastmod>${today}</lastmod></url>`)
           .join('\n');
         this.emitFile({
@@ -36,7 +54,7 @@ function seoFiles(siteUrl: string): Plugin {
       this.emitFile({
         type: 'asset',
         fileName: 'prerender-routes.json',
-        source: JSON.stringify(Object.values(ROUTES)),
+        source: JSON.stringify(routes),
       });
     },
   };
@@ -48,11 +66,9 @@ export default defineConfig(({ mode }) => {
   return {
     /** Deploy sub-path, e.g. "/companhia-ulemba/" for GitHub Pages (env: VITE_BASE_PATH). */
     base: env.VITE_BASE_PATH || '/',
-    plugins: [react(), tailwindcss(), seoFiles(env.VITE_SITE_URL ?? '')],
+    plugins: [react(), tailwindcss(), seoFiles(env.VITE_SITE_URL ?? '', mode)],
     resolve: {
-      alias: {
-        '@': fileURLToPath(new URL('./src', import.meta.url)),
-      },
+      alias,
     },
   };
 });

@@ -1,4 +1,4 @@
-import { ArrowRight, FolderOpen, Info, PackageSearch } from 'lucide-react';
+import { ArrowRight, Info, PackageSearch } from 'lucide-react';
 import Seo from '@/components/common/Seo';
 import PageBanner from '@/components/layout/PageBanner';
 import ContactCta from '@/components/sections/ContactCta';
@@ -250,34 +250,26 @@ function Materials() {
       )}
 
       {/* Projects supplied */}
-      <Section tone="muted" labelledBy="materials-projects-title">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <SectionHeading
-            index="07"
-            id="materials-projects-title"
-            eyebrow={t('materials.projects.eyebrow')}
-            title={t('materials.projects.title')}
-          />
-          {relatedProjects.length > 0 && (
+      {relatedProjects.length > 0 && (
+        <Section tone="muted" labelledBy="materials-projects-title">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <SectionHeading
+              index="07"
+              id="materials-projects-title"
+              eyebrow={t('materials.projects.eyebrow')}
+              title={t('materials.projects.title')}
+            />
             <Reveal>
               <Button to={ROUTES.projects} variant="outline" icon={ArrowRight}>
                 {t('common.viewAll')}
               </Button>
             </Reveal>
-          )}
-        </div>
-        <div className="mt-14">
-          {relatedProjects.length > 0 ? (
+          </div>
+          <div className="mt-14">
             <ProjectList projects={relatedProjects} />
-          ) : (
-            <EmptyState
-              icon={FolderOpen}
-              title={t('projects.empty.title')}
-              text={t('projects.empty.text')}
-            />
-          )}
-        </div>
-      </Section>
+          </div>
+        </Section>
+      )}
 
       <ContactCta titleKey="materials.cta.title" textKey="materials.cta.text" />
     </>

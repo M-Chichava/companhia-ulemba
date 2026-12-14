@@ -78,68 +78,6 @@ export interface FilterCategory {
   label: Localized;
 }
 
-/** A news item or company update. */
-export interface NewsItem extends Publishable {
-  id: string;
-  /** ISO date, YYYY-MM-DD. */
-  date: string;
-  title: Localized;
-  summary: Localized;
-  /** Full text, one entry per paragraph. */
-  body: Localized<string[]>;
-  cover?: ImageAsset;
-}
-
-/** A downloadable or linked file. Paths start at /public, e.g. "/files/x.pdf". */
-export interface FileLink {
-  href: string;
-  label?: Localized;
-}
-
-/** A public or private tender / call for proposals. */
-export interface Tender extends Publishable {
-  id: string;
-  reference: string;
-  kind: 'public' | 'private';
-  title: Localized;
-  summary: Localized;
-  /** ISO dates, YYYY-MM-DD. The tender is shown as closed after `deadline`. */
-  publishedDate: string;
-  deadline: string;
-  documents?: FileLink[];
-}
-
-/** A job opening. */
-export interface JobOpening extends Publishable {
-  id: string;
-  reference: string;
-  title: Localized;
-  location: Localized;
-  /** E.g. full time, fixed-term contract. */
-  employmentType: Localized;
-  summary: Localized;
-  responsibilities?: Localized<string[]>;
-  requirements?: Localized<string[]>;
-  /** ISO date, YYYY-MM-DD. The opening is hidden after this date. */
-  deadline?: string;
-}
-
-export type DocumentCategory = 'profile' | 'certificate' | 'licence' | 'institutional';
-
-/** A certificate, licence or institutional document available for download. */
-export interface CorporateDocument extends Publishable {
-  id: string;
-  category: DocumentCategory;
-  title: Localized;
-  description: Localized;
-  /** Path under /public, e.g. "/files/company-profile.pdf". */
-  file: string;
-  /** Display size, e.g. "1 MB". */
-  size?: string;
-  /** ISO date of issue, YYYY-MM-DD (optional). */
-  issued?: string;
-}
-
 /** A short label with an icon (organisational units, client segments). */
 export interface IconLabel {
   id: string;

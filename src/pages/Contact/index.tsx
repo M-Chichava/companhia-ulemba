@@ -57,7 +57,7 @@ function Contact() {
   return (
     <>
       <Seo page="contact" />
-      <PageBanner index="12" title={t('nav.contact')} subtitle={t('contact.banner')} />
+      <PageBanner index="06" title={t('nav.contact')} subtitle={t('contact.banner')} />
 
       <Section>
         <div className="grid gap-16 lg:grid-cols-[1fr_1.3fr]">

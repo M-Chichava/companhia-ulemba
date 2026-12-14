@@ -32,7 +32,7 @@ npm run dev            # http://localhost:5173
 | ------------------------------- | -------------------------------------------------------------------------------------------------------- |
 | `VITE_SITE_URL`                 | Public URL (no trailing slash). Enables canonical URLs, absolute OG image and `sitemap.xml`.             |
 | `VITE_CONTACT_FORM_ENDPOINT`    | JSON form endpoint, e.g. Formspree `https://formspree.io/f/xxxx`. Empty → form shows "being configured". |
-| `VITE_SHOW_DRAFTS`              | `true` only for a client-review build. Never in production.                                              |
+| `VITE_SHOW_DRAFTS`              | Drafts: shown in dev unless `false`; `true` only for a client-review build. Never in production.         |
 | `VITE_BASE_PATH`                | Sub-path when not at the domain root (e.g. `/companhia-ulemba/` on GitHub Pages).                        |
 | `VITE_GA_MEASUREMENT_ID`        | Google Analytics 4 ID (`G-…`). Empty = no analytics, no cookie banner.                                   |
 | `VITE_GOOGLE_SITE_VERIFICATION` | Google Search Console HTML-tag code.                                                                     |
@@ -101,6 +101,10 @@ public/         static files: icons, logos, processed images, .htaccess
 
 No component changes are needed for content updates.
 
+Projects and gallery appear on the site (menu,
+links, sitemap) only once they have published content; publishing the first entry and
+redeploying brings the page back. See D-17 in DECISIONS.md.
+
 | To change…                                                           | Edit                         |
 | -------------------------------------------------------------------- | ---------------------------- |
 | Phone, emails, WhatsApp, address, yard, hours, map                   | `src/data/contacts.ts`       |
@@ -109,11 +113,6 @@ No component changes are needed for content updates.
 | Products, capacity, supply services and conditions, ordering process | `src/data/materials.ts`      |
 | Gallery photos and videos                                            | `src/data/gallery.ts`        |
 | Projects and project categories                                      | `src/data/projects.ts`       |
-| News                                                                 | `src/data/news.ts`           |
-| Partnership areas                                                    | `src/data/partnerships.ts`   |
-| Tenders                                                              | `src/data/tenders.ts`        |
-| Job openings, application email                                      | `src/data/careers.ts`        |
-| Downloadable documents (profile, certificates, licences)             | `src/data/documents.ts`      |
 | Page titles and meta descriptions                                    | `src/config/seo.ts`          |
 | Menu structure                                                       | `src/config/navigation.ts`   |
 | Buttons, labels, headings                                            | `src/config/translations.ts` |
@@ -123,17 +122,11 @@ No component changes are needed for content updates.
 
 **Adding a project**: put photos in `public/images/projects/<project-id>/` (WebP, ~1600 px wide),
 then add an entry to `projects` in `src/data/projects.ts`. Only `id`, `status`, `title`,
-`description`, `category` and `projectStatus` are required — leave out anything unconfirmed. Delete
-the two `[Exemplo]` entries.
+`description`, `category` and `projectStatus` are required — leave out anything unconfirmed.
 
-**Adding news, a tender or a job opening**: copy the `[Exemplo]` entry in the file, fill it in,
-set `status: 'published'`, and delete the example. Dates are `YYYY-MM-DD`. Tenders show as closed
-and job openings disappear after their `deadline` (Maputo time). Applications and tender questions
-are sent by email; there is no upload form.
-
-**Adding a document**: put the PDF in `public/files/` (tender documents in `public/files/tenders/`)
-and add an entry in `src/data/documents.ts`. Do not name a folder in `public/` after a page
-(e.g. `public/documents/`): it would clash with the page's URL.
+**Company profile PDF**: replace `public/files/companhia-ulemba-perfil-institucional.pdf` and set
+`profilePdf` in `src/data/company.ts` to `published`; the download button appears on About. Do not
+name a folder in `public/` after a page (e.g. `public/gallery/`): it would clash with the page's URL.
 
 **Adding a video**: put an MP4 (H.264, ideally under ~15 MB) and a WebP still image in
 `public/videos/`, then add an entry to `galleryVideos` in `src/data/gallery.ts`.

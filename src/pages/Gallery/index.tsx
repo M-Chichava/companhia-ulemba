@@ -45,7 +45,7 @@ function GalleryPage() {
   return (
     <>
       <Seo page="gallery" />
-      <PageBanner index="06" title={t('nav.gallery')} subtitle={t('gallery.banner')} />
+      <PageBanner index="05" title={t('nav.gallery')} subtitle={t('gallery.banner')} />
 
       <Section tone="muted" labelledBy="photos-title">
         <h2 id="photos-title" className="sr-only">

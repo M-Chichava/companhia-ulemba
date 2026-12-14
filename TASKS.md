@@ -98,7 +98,7 @@ Legend: `[x]` done and validated · `[~]` partially done / waiting on client · 
 - [x] T071 — Implement image lightbox
 - [x] T072 — Implement empty states
 - [x] T073 — Implement featured project selection
-- [ ] T074 — Add real projects (none provided yet; two `[Exemplo]` drafts for preview only)
+- [ ] T074 — Add real projects (none provided yet; the Projects page and sections stay hidden until then)
 
 ## EPIC 09 — Contact Page (`/contact`)
 
@@ -191,12 +191,9 @@ Legend: `[x]` done and validated · `[~]` partially done / waiting on client · 
 - [x] T145 — Business areas: blocks and pavers, bakery, rent-a-car, import and export
 - [x] T146 — Products page: blocks, pavers, nominal capacity, supply conditions
 - [x] T147 — Gallery page: 15 photos, category filter, mosaic, lightbox, video support
-- [x] T148 — News page (data-driven, shareable `?item=` links) and home teaser
-- [x] T149 — Opportunities and partnerships page
-- [x] T150 — Tenders page (public/private, open/closed by deadline, documents, email queries)
-- [x] T151 — Careers page (openings, apply by email, spontaneous applications)
-- [x] T152 — Documents page: company details, profile PDF, certificates and licences
+- [-] T148–T152 — News, opportunities and partnerships, tenders, careers and documents pages:
+  built, then removed at the client's request (D-18)
 - [~] T153 — Company profile PDF download — wired up; `draft` until a final PDF without
   placeholders is supplied
 - [x] T154 — Grouped dropdown navigation (desktop) and grouped mobile menu
-- [ ] T155 — Real news, tenders, job openings, videos, partner logos (waiting on client)
+- [ ] T155 — Videos and partner logos (waiting on client)

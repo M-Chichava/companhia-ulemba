@@ -13,10 +13,12 @@ export const site = {
   logo: '/logos/logo.png',
   logoMark: '/logos/logo-mark.webp',
   /**
-   * Draft (unconfirmed) content is visible in development, or in a build made
-   * with VITE_SHOW_DRAFTS=true for client review. Never enable it in production.
+   * Draft (unconfirmed) content, and the pages that only have drafts, are visible in development
+   * by default, or in a build made with VITE_SHOW_DRAFTS=true for client review. Set
+   * VITE_SHOW_DRAFTS=false in development to see the site as production shows it. Never enable
+   * it in production.
    */
-  showDrafts: env.DEV || env.VITE_SHOW_DRAFTS === 'true',
+  showDrafts: env.VITE_SHOW_DRAFTS ? env.VITE_SHOW_DRAFTS === 'true' : env.DEV,
   /**
    * Form submission endpoint (env: VITE_CONTACT_FORM_ENDPOINT). Any service
    * that accepts a JSON POST works — e.g. Formspree (https://formspree.io/f/xxxx).

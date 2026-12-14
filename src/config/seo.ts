@@ -53,41 +53,6 @@ export const PAGE_SEO: Record<RouteKey | 'notFound', PageSeo> = {
       en: 'Photos and videos of concrete block and paver production at the Companhia Ulemba yard in Quissico, Zavala.',
     },
   },
-  news: {
-    title: { pt: 'Notícias', en: 'News' },
-    description: {
-      pt: 'Notícias e actualizações empresariais da Companhia Ulemba.',
-      en: 'News and business updates from Companhia Ulemba.',
-    },
-  },
-  opportunities: {
-    title: { pt: 'Oportunidades e Parcerias', en: 'Opportunities and Partnerships' },
-    description: {
-      pt: 'Parcerias, concursos e oportunidades de emprego na Companhia Ulemba.',
-      en: 'Partnerships, tenders and job opportunities at Companhia Ulemba.',
-    },
-  },
-  tenders: {
-    title: { pt: 'Concursos', en: 'Tenders' },
-    description: {
-      pt: 'Concursos públicos e privados e convites à apresentação de propostas da Companhia Ulemba.',
-      en: 'Public and private tenders and calls for proposals from Companhia Ulemba.',
-    },
-  },
-  careers: {
-    title: { pt: 'Recrutamento', en: 'Careers' },
-    description: {
-      pt: 'Vagas de emprego e candidaturas espontâneas na Companhia Ulemba.',
-      en: 'Job openings and spontaneous applications at Companhia Ulemba.',
-    },
-  },
-  documents: {
-    title: { pt: 'Documentos', en: 'Documents' },
-    description: {
-      pt: 'Dados da empresa, perfil institucional, certificados, licenças e documentos institucionais da Companhia Ulemba.',
-      en: 'Company details, company profile, certificates, licences and institutional documents of Companhia Ulemba.',
-    },
-  },
   contact: {
     title: { pt: 'Contactos', en: 'Contact' },
     description: {

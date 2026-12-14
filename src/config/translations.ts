@@ -14,14 +14,7 @@ export const translations = {
   'nav.projects': { pt: 'Projectos', en: 'Projects' },
   'nav.contact': { pt: 'Contactos', en: 'Contact' },
   'nav.gallery': { pt: 'Galeria', en: 'Gallery' },
-  'nav.news': { pt: 'Notícias', en: 'News' },
-  'nav.opportunities': { pt: 'Parcerias', en: 'Partnerships' },
-  'nav.tenders': { pt: 'Concursos', en: 'Tenders' },
-  'nav.careers': { pt: 'Recrutamento', en: 'Careers' },
-  'nav.documents': { pt: 'Documentos', en: 'Documents' },
-  'nav.group.company': { pt: 'Empresa', en: 'Company' },
   'nav.group.activities': { pt: 'Actividades', en: 'What we do' },
-  'nav.group.opportunities': { pt: 'Oportunidades', en: 'Opportunities' },
   'nav.privacy': { pt: 'Política de Privacidade', en: 'Privacy Policy' },
   'nav.cookies': { pt: 'Política de Cookies', en: 'Cookie Policy' },
 
@@ -31,10 +24,6 @@ export const translations = {
   'common.requestQuote': { pt: 'Pedir cotação', en: 'Request a quote' },
   'common.contactUs': { pt: 'Contacte-nos', en: 'Contact us' },
   'common.viewAll': { pt: 'Ver todos', en: 'View all' },
-  'common.readMore': { pt: 'Ler mais', en: 'Read more' },
-  'common.download': { pt: 'Descarregar', en: 'Download' },
-  'common.open': { pt: 'Abrir', en: 'Open' },
-  'common.reference': { pt: 'Referência', en: 'Reference' },
   'common.pending': { pt: 'Por fornecer', en: 'To be provided' },
   'common.imagePending': { pt: 'Imagem por fornecer', en: 'Image pending' },
   'common.close': { pt: 'Fechar', en: 'Close' },
@@ -45,7 +34,6 @@ export const translations = {
   'common.backToTop': { pt: 'Voltar ao topo', en: 'Back to top' },
   'common.breadcrumb': { pt: 'Caminho de navegação', en: 'Breadcrumb' },
   'common.linkedin': { pt: 'LinkedIn da Companhia Ulemba', en: 'Companhia Ulemba on LinkedIn' },
-  'common.whatsapp': { pt: 'Fale connosco no WhatsApp', en: 'Chat with us on WhatsApp' },
   'common.whatsappMessage': {
     pt: 'Olá, gostaria de obter mais informações sobre os vossos serviços.',
     en: 'Hello, I would like more information about your services.',
@@ -147,8 +135,6 @@ export const translations = {
   'home.gallery.eyebrow': { pt: 'Galeria', en: 'Gallery' },
   'home.gallery.title': { pt: 'Do nosso estaleiro', en: 'From our yard' },
   'home.gallery.more': { pt: 'Ver galeria', en: 'View gallery' },
-  'home.news.eyebrow': { pt: 'Notícias', en: 'News' },
-  'home.news.title': { pt: 'Últimas notícias', en: 'Latest news' },
   'home.projects.eyebrow': { pt: 'Portfólio', en: 'Portfolio' },
   'home.projects.title': { pt: 'Obras que fornecemos', en: 'Projects we supply' },
   'home.values.eyebrow': { pt: 'Diferenciais', en: 'Why us' },
@@ -396,163 +382,6 @@ export const translations = {
   'gallery.empty': {
     pt: 'As fotografias serão publicadas brevemente.',
     en: 'Photos will be published soon.',
-  },
-
-  // News
-  'news.banner': {
-    pt: 'Notícias e actualizações da Companhia Ulemba.',
-    en: 'News and updates from Companhia Ulemba.',
-  },
-  'news.empty.title': { pt: 'Ainda sem notícias', en: 'No news yet' },
-  'news.empty.text': {
-    pt: 'As notícias e actualizações da empresa serão publicadas nesta página. Acompanhe-nos também no LinkedIn.',
-    en: 'Company news and updates will be published on this page. You can also follow us on LinkedIn.',
-  },
-  'news.follow': { pt: 'Seguir no LinkedIn', en: 'Follow on LinkedIn' },
-
-  // Opportunities and partnerships
-  'opportunities.title': { pt: 'Oportunidades e Parcerias', en: 'Opportunities and Partnerships' },
-  'opportunities.banner': {
-    pt: 'Trabalhe connosco: parcerias, concursos e oportunidades de emprego.',
-    en: 'Work with us: partnerships, tenders and job opportunities.',
-  },
-  'opportunities.intro.eyebrow': { pt: 'Parcerias', en: 'Partnerships' },
-  'opportunities.intro.title': { pt: 'Vamos crescer juntos', en: 'Let’s grow together' },
-  'opportunities.areas.eyebrow': { pt: 'Áreas de parceria', en: 'Partnership areas' },
-  'opportunities.areas.title': {
-    pt: 'Com quem queremos trabalhar',
-    en: 'Who we want to work with',
-  },
-  'opportunities.more.eyebrow': { pt: 'Oportunidades', en: 'Opportunities' },
-  'opportunities.more.title': {
-    pt: 'Outras formas de trabalhar connosco',
-    en: 'More ways to work with us',
-  },
-  'opportunities.tenders.text': {
-    pt: 'Concursos públicos e privados e convites à apresentação de propostas.',
-    en: 'Public and private tenders and calls for proposals.',
-  },
-  'opportunities.careers.text': {
-    pt: 'Vagas de emprego e candidaturas espontâneas.',
-    en: 'Job openings and spontaneous applications.',
-  },
-  'opportunities.propose.title': { pt: 'Propor uma parceria', en: 'Propose a partnership' },
-  'opportunities.propose.text': {
-    pt: 'Apresente-se e envie a sua proposta pelo formulário de contacto.',
-    en: 'Introduce yourself and send your proposal through the contact form.',
-  },
-  'opportunities.cta.title': {
-    pt: 'Tem uma proposta de parceria?',
-    en: 'Have a partnership proposal?',
-  },
-  'opportunities.cta.text': {
-    pt: 'Conte-nos quem é e o que propõe. Responderemos com a maior brevidade possível.',
-    en: 'Tell us who you are and what you propose. We will reply as soon as possible.',
-  },
-
-  // Tenders
-  'tenders.banner': {
-    pt: 'Concursos públicos e privados e convites à apresentação de propostas.',
-    en: 'Public and private tenders and calls for proposals.',
-  },
-  'tenders.filter.status': { pt: 'Estado', en: 'Status' },
-  'tenders.filter.all': { pt: 'Todos', en: 'All' },
-  'tenders.open': { pt: 'Aberto', en: 'Open' },
-  'tenders.closed': { pt: 'Encerrado', en: 'Closed' },
-  'tenders.kind.public': { pt: 'Público', en: 'Public' },
-  'tenders.kind.private': { pt: 'Privado', en: 'Private' },
-  'tenders.published': { pt: 'Publicado em', en: 'Published' },
-  'tenders.deadline': { pt: 'Prazo', en: 'Deadline' },
-  'tenders.document': { pt: 'Documento do concurso', en: 'Tender document' },
-  'tenders.enquire': { pt: 'Pedir esclarecimentos', en: 'Ask a question' },
-  'tenders.subject': { pt: 'Concurso', en: 'Tender' },
-  'tenders.results': { pt: 'concurso(s)', en: 'tender(s)' },
-  'tenders.empty.title': { pt: 'Sem concursos publicados', en: 'No tenders published' },
-  'tenders.empty.text': {
-    pt: 'De momento não há concursos. Os próximos serão anunciados nesta página.',
-    en: 'There are no tenders at the moment. Upcoming ones will be announced on this page.',
-  },
-  'tenders.emptyFiltered': {
-    pt: 'Nenhum concurso corresponde ao filtro seleccionado.',
-    en: 'No tenders match the selected filter.',
-  },
-  'tenders.how.eyebrow': { pt: 'Como participar', en: 'How to take part' },
-  'tenders.how.title': { pt: 'Participar num concurso', en: 'Taking part in a tender' },
-  'tenders.how.1': {
-    pt: 'Consulte o anúncio e descarregue os documentos do concurso.',
-    en: 'Read the notice and download the tender documents.',
-  },
-  'tenders.how.2': {
-    pt: 'Envie as suas dúvidas por email, indicando a referência do concurso.',
-    en: 'Email any questions, quoting the tender reference.',
-  },
-  'tenders.how.3': {
-    pt: 'Submeta a sua proposta conforme as instruções do anúncio, dentro do prazo.',
-    en: 'Submit your proposal as the notice instructs, before the deadline.',
-  },
-
-  // Careers
-  'careers.banner': {
-    pt: 'Junte-se à equipa da Companhia Ulemba.',
-    en: 'Join the Companhia Ulemba team.',
-  },
-  'careers.openings.eyebrow': { pt: 'Vagas', en: 'Openings' },
-  'careers.openings.title': { pt: 'Vagas abertas', en: 'Open positions' },
-  'careers.empty.title': {
-    pt: 'Sem vagas abertas de momento',
-    en: 'No open positions right now',
-  },
-  'careers.empty.text': {
-    pt: 'As novas oportunidades de emprego serão publicadas nesta página.',
-    en: 'New job opportunities will be published on this page.',
-  },
-  'careers.location': { pt: 'Local', en: 'Location' },
-  'careers.type': { pt: 'Regime', en: 'Type' },
-  'careers.deadline': { pt: 'Candidaturas até', en: 'Apply by' },
-  'careers.responsibilities': { pt: 'Responsabilidades', en: 'Responsibilities' },
-  'careers.requirements': { pt: 'Requisitos', en: 'Requirements' },
-  'careers.details': { pt: 'Ver detalhes', en: 'View details' },
-  'careers.apply': { pt: 'Candidatar-me por email', en: 'Apply by email' },
-  'careers.applyHint': {
-    pt: 'Envie o seu CV e uma carta de apresentação, com a referência da vaga no assunto.',
-    en: 'Send your CV and a cover letter, with the job reference in the subject line.',
-  },
-  'careers.subject': { pt: 'Candidatura', en: 'Application' },
-  'careers.spontaneous.title': { pt: 'Candidatura espontânea', en: 'Spontaneous application' },
-  'careers.spontaneous.text': {
-    pt: 'Não encontrou uma vaga adequada? Envie-nos o seu CV, indicando a sua área de interesse, para ser considerado em futuras oportunidades.',
-    en: 'No suitable opening? Send us your CV and your area of interest, to be considered for future opportunities.',
-  },
-  'careers.spontaneous.button': { pt: 'Enviar CV por email', en: 'Send your CV by email' },
-  'careers.spontaneous.subject': {
-    pt: 'Candidatura espontânea',
-    en: 'Spontaneous application',
-  },
-
-  // Documents
-  'documents.banner': {
-    pt: 'Dados da empresa, certificados, licenças e documentos institucionais.',
-    en: 'Company details, certificates, licences and institutional documents.',
-  },
-  'documents.identity.eyebrow': { pt: 'Identificação', en: 'Identification' },
-  'documents.identity.title': { pt: 'Dados da empresa', en: 'Company details' },
-  'documents.field.name': { pt: 'Denominação social', en: 'Registered name' },
-  'documents.field.registry': { pt: 'Número de registo', en: 'Registration number' },
-  'documents.field.nuit': { pt: 'NUIT', en: 'Tax ID (NUIT)' },
-  'documents.field.founded': { pt: 'Data de constituição', en: 'Date of incorporation' },
-  'documents.field.capital': { pt: 'Capital social', en: 'Share capital' },
-  'documents.field.administrator': { pt: 'Administrador', en: 'Administrator' },
-  'documents.files.eyebrow': { pt: 'Documentos', en: 'Documents' },
-  'documents.files.title': { pt: 'Para consulta e download', en: 'To view and download' },
-  'documents.issued': { pt: 'Emitido em', en: 'Issued' },
-  'documents.empty.title': { pt: 'Documentos em preparação', en: 'Documents in preparation' },
-  'documents.empty.text': {
-    pt: 'O perfil institucional, certificados, licenças e outros documentos serão disponibilizados nesta página após validação.',
-    en: 'The company profile, certificates, licences and other documents will be available on this page once validated.',
-  },
-  'documents.request': {
-    pt: 'Precisa de um documento que não está listado? Contacte-nos.',
-    en: 'Need a document that is not listed? Contact us.',
   },
 
   // Validation
