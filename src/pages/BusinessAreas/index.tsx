@@ -22,12 +22,16 @@ function AreaRow({ area, index }: { area: BusinessArea; index: number }) {
   return (
     <article
       className={cn(
-        'group relative grid overflow-hidden border lg:grid-cols-2',
+        'group relative grid overflow-hidden border',
+        // Areas without a photo use the full width rather than show a placeholder.
+        area.image && 'lg:grid-cols-2',
         area.primary ? 'border-copper-300 bg-surface' : 'border-line bg-surface',
       )}
     >
       <span aria-hidden className="corner-frame pointer-events-none absolute inset-0 z-10" />
-      <ImageFrame image={area.image} className="aspect-video lg:aspect-auto lg:min-h-80" />
+      {area.image && (
+        <ImageFrame image={area.image} className="aspect-video lg:aspect-auto lg:min-h-80" />
+      )}
       <div className="flex flex-col p-8 lg:p-12">
         <div className="flex flex-wrap items-center gap-3">
           <span className="font-mono text-xs text-fg-subtle">

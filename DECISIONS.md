@@ -69,6 +69,27 @@ Contact page shows a "Carregar mapa" placeholder until allowed). The choice is s
 visitors are asked once more. Policy text lives in `src/data/legal.ts`, describes only what the
 site actually does and must be reviewed by a legal adviser.
 
+**D-15 — Company profile (2026-12-14) is the source of truth.** The institutional profile replaced
+the earlier wording: the main activity is producing and supplying concrete blocks and pavers at
+the Quissico yard (Zavala, Inhambane), and the other business areas are bakery, rent-a-car and
+import/export (the former "Logistics" and "Services" areas were removed). Mission, vision, six
+values, history, the Administration's message, organisational structure, client segments, QHSE
+and supply conditions are published from it. The draft "8 material categories" were replaced by the
+two products. Delivery, prices and coverage are stated as "confirmed case by case", as the profile
+says. The profile PDF itself stays `draft` on `/documents` because it still contains
+"A confirmar pela Administração" and "[inserir …]" placeholders.
+
+**D-16 — Corporate features without a backend.** Gallery, news, tenders, job openings and documents
+are data files in `src/data` (`gallery.ts`, `news.ts`, `tenders.ts`, `careers.ts`, `documents.ts`,
+`partnerships.ts`) rendered by static pages, so they are prerendered and need no server. Job
+applications and tender questions open the visitor's email client (`mailto:`), with the
+reference in the subject; there are no CV uploads. Tenders switch from open to closed and job
+openings disappear after their deadline, evaluated in Maputo time in the browser (the
+prerendered HTML reflects the build date). Videos are self-hosted MP4s, avoiding YouTube's
+third-party cookies. Each list has a `[Exemplo]` draft entry for previewing the layout in
+development only. Navigation groups the pages into dropdowns (Empresa, Actividades,
+Oportunidades).
+
 ## Blockers / pending from client
 
 - Hosting type and access (Apache/cPanel assumed for `.htaccess`), production domain.

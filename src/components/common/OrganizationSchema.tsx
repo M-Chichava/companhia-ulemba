@@ -20,6 +20,7 @@ function OrganizationSchema() {
     name: site.name,
     legalName: company.legal.name,
     taxID: company.legal.nuit,
+    foundingDate: company.legal.founded,
     description: company.intro.pt,
     url: site.url || undefined,
     logo: absolute(site.logo),
@@ -27,7 +28,10 @@ function OrganizationSchema() {
     sameAs: [social.linkedin],
     email: contacts.email ?? undefined,
     telephone: contacts.phone ?? undefined,
-    areaServed: { '@type': 'City', name: 'Maputo' },
+    areaServed: [
+      { '@type': 'City', name: 'Maputo' },
+      { '@type': 'AdministrativeArea', name: 'Inhambane' },
+    ],
   };
   if (contacts.address) {
     business.address = {

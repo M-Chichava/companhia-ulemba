@@ -6,56 +6,12 @@ import ContactCta from '@/components/sections/ContactCta';
 import EmptyState from '@/components/sections/EmptyState';
 import ProjectList from '@/components/sections/projects/ProjectList';
 import Button from '@/components/ui/Button';
+import FilterGroup, { type FilterOption } from '@/components/ui/FilterGroup';
 import Section from '@/components/ui/Section';
 import { projectCategories, projectStatusLabels, projects } from '@/data/projects';
 import { useLanguage } from '@/hooks/useLanguage';
 import type { ProjectStatus } from '@/types/content';
 import { visible } from '@/utils/content';
-import { cn } from '@/utils/cn';
-
-interface FilterOption {
-  value: string;
-  label: string;
-}
-
-function FilterGroup({
-  label,
-  options,
-  value,
-  onChange,
-}: {
-  label: string;
-  options: FilterOption[];
-  value: string;
-  onChange: (value: string) => void;
-}) {
-  return (
-    <fieldset>
-      <legend className="eyebrow mb-3 text-fg-subtle">{label}</legend>
-      <div className="flex flex-wrap gap-2">
-        {options.map((option) => {
-          const active = option.value === value;
-          return (
-            <button
-              key={option.value}
-              type="button"
-              onClick={() => onChange(option.value)}
-              aria-pressed={active}
-              className={cn(
-                'border px-4 py-2 text-sm font-medium transition-colors duration-200',
-                active
-                  ? 'border-fg bg-fg text-surface'
-                  : 'border-line bg-surface text-fg-2 hover:border-copper-500 hover:text-accent',
-              )}
-            >
-              {option.label}
-            </button>
-          );
-        })}
-      </div>
-    </fieldset>
-  );
-}
 
 const ALL = 'all';
 

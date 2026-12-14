@@ -78,6 +78,23 @@ function Hero() {
               {t('home.hero.areas')}
             </Button>
           </div>
+
+          <dl
+            aria-label={t('home.facts')}
+            className="rise mt-12 grid max-w-xl grid-cols-3 gap-px border border-line bg-line"
+            style={d(950)}
+          >
+            {company.keyFacts.map((fact) => (
+              <div key={fact.id} className="flex flex-col-reverse gap-1 bg-band/90 p-3 sm:p-4">
+                <dt className="text-[11px] leading-snug text-fg-subtle sm:text-xs">
+                  {localize(fact.label)}
+                </dt>
+                <dd className="font-display text-xl font-semibold text-accent sm:text-2xl">
+                  {localize(fact.value)}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
 
         <div className="relative mx-auto w-full max-w-xl lg:max-w-none">

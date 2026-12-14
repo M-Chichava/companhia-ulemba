@@ -11,10 +11,21 @@ import { ROUTES } from '@/routes/paths';
 interface ContactCtaProps {
   titleKey?: TranslationKey;
   textKey?: TranslationKey;
+  /** Main button; defaults to the quote request. */
+  action?: { to: string; labelKey: TranslationKey };
 }
 
+const QUOTE_ACTION = {
+  to: `${ROUTES.contact}?type=quote#contact-form`,
+  labelKey: 'common.requestQuote',
+} satisfies ContactCtaProps['action'];
+
 /** Closing call-to-action band, reused at the bottom of most pages. */
-function ContactCta({ titleKey = 'cta.title', textKey = 'cta.text' }: ContactCtaProps) {
+function ContactCta({
+  titleKey = 'cta.title',
+  textKey = 'cta.text',
+  action = QUOTE_ACTION,
+}: ContactCtaProps) {
   const { t } = useLanguage();
   const whatsapp = whatsappUrl(t('common.whatsappMessage'));
 
@@ -38,8 +49,8 @@ function ContactCta({ titleKey = 'cta.title', textKey = 'cta.text' }: ContactCta
           <p className="mt-5 text-lg text-copper-100/80">{t(textKey)}</p>
         </Reveal>
         <Reveal delay={150} className="flex flex-wrap gap-4">
-          <Button to={`${ROUTES.contact}?type=quote#contact-form`} size="lg" icon={ArrowRight}>
-            {t('common.requestQuote')}
+          <Button to={action.to} size="lg" icon={ArrowRight}>
+            {t(action.labelKey)}
           </Button>
           {whatsapp ? (
             <Button href={whatsapp} newTab size="lg" variant="outlineLight">

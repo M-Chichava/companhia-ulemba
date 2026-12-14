@@ -5,6 +5,12 @@ export const ROUTES = {
   businessAreas: '/business-areas',
   materials: '/construction-materials',
   projects: '/projects',
+  gallery: '/gallery',
+  news: '/news',
+  opportunities: '/opportunities',
+  tenders: '/tenders',
+  careers: '/careers',
+  documents: '/documents',
   contact: '/contact',
   privacy: '/privacy-policy',
   cookies: '/cookie-policy',
@@ -12,11 +18,18 @@ export const ROUTES = {
 
 export type RouteKey = keyof typeof ROUTES;
 
-/** Portuguese paths from the original brief, permanently redirected to the English routes. */
+/** Portuguese paths, permanently redirected to the English routes. Keep public/.htaccess in step. */
 export const LEGACY_REDIRECTS: Record<string, string> = {
   '/sobre-nos': ROUTES.about,
   '/areas-de-negocio': ROUTES.businessAreas,
   '/construcao-civil': ROUTES.materials,
   '/projectos': ROUTES.projects,
+  '/galeria': ROUTES.gallery,
+  '/noticias': ROUTES.news,
+  '/oportunidades': ROUTES.opportunities,
+  '/parcerias': ROUTES.opportunities,
+  '/concursos': ROUTES.tenders,
+  '/recrutamento': ROUTES.careers,
+  '/documentos': ROUTES.documents,
   '/contactos': ROUTES.contact,
 };

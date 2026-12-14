@@ -1,307 +1,230 @@
 import {
-  Blocks,
+  Boxes,
   BrickWall,
   Building,
-  CircleCheck,
+  ClipboardCheck,
   ClipboardList,
+  Factory,
   FileText,
-  Hammer,
+  Grid3x3,
   Handshake,
-  Layers,
+  Info,
   Mountain,
-  PaintBucket,
-  PhoneCall,
-  Plug,
-  Trees,
+  PackageCheck,
   Truck,
-  Wrench,
 } from 'lucide-react';
 import type { CatalogueItem, ImageAsset, TextBlock } from '@/types/content';
+import type { Localized } from '@/types/i18n';
+import { galleryImages } from './gallery';
 
 /**
- * Construction material categories.
- * ⚠ All entries are PROPOSALS (`draft`) — switch to `published` only once the
- * client confirms they supply that category. Drafts never appear in production.
+ * Products (source: company profile §7). Types, sizes, strength and colours are not
+ * listed until the client supplies a confirmed technical table (CONTENT_REQUIRED.md).
  */
 export const materialCategories: CatalogueItem[] = [
   {
-    id: 'cement-aggregates',
-    status: 'draft',
-    featured: true,
-    icon: Mountain,
-    title: { pt: 'Cimento e agregados', en: 'Cement and aggregates' },
-    summary: { pt: 'Cimento, areia, brita e pedra.', en: 'Cement, sand, gravel and stone.' },
-    description: {
-      pt: 'Materiais de base para betão, argamassas e fundações.',
-      en: 'Base materials for concrete, mortar and foundations.',
-    },
-  },
-  {
-    id: 'steel',
-    status: 'draft',
-    featured: true,
-    icon: Layers,
-    title: { pt: 'Ferro e aço', en: 'Iron and steel' },
-    summary: {
-      pt: 'Varão, malha electrossoldada e perfis metálicos.',
-      en: 'Rebar, welded mesh and steel sections.',
-    },
-    description: {
-      pt: 'Aço para estruturas de betão armado e construção metálica.',
-      en: 'Steel for reinforced concrete structures and metal construction.',
-    },
-  },
-  {
-    id: 'blocks',
-    status: 'draft',
+    id: 'concrete-blocks',
+    status: 'published',
     featured: true,
     icon: BrickWall,
-    title: { pt: 'Blocos, tijolos e pavimentos', en: 'Blocks, bricks and paving' },
+    title: { pt: 'Blocos de cimento', en: 'Concrete blocks' },
     summary: {
-      pt: 'Blocos de cimento, tijolos e pavês.',
-      en: 'Concrete blocks, bricks and pavers.',
+      pt: 'Para construção e vedação.',
+      en: 'For building and boundary walls.',
     },
     description: {
-      pt: 'Elementos de alvenaria e pavimentação para todo o tipo de obra.',
-      en: 'Masonry and paving elements for every type of project.',
+      pt: 'Produzimos e fornecemos blocos de cimento destinados a diferentes necessidades de construção. Consulte-nos sobre os tipos e dimensões disponíveis.',
+      en: 'We produce and supply concrete blocks for a range of building needs. Ask us about the types and sizes available.',
+    },
+    image: {
+      src: '/images/site/gallery/blocks-curing-2.webp',
+      alt: {
+        pt: 'Fiadas de blocos de cimento em cura no estaleiro',
+        en: 'Rows of concrete blocks curing in the yard',
+      },
     },
   },
   {
-    id: 'roofing-timber',
-    status: 'draft',
-    icon: Trees,
-    title: { pt: 'Madeira e coberturas', en: 'Timber and roofing' },
+    id: 'pavers',
+    status: 'published',
+    featured: true,
+    icon: Grid3x3,
+    title: { pt: 'Pavês', en: 'Pavers' },
     summary: {
-      pt: 'Madeira, chapas de cobertura e acessórios.',
-      en: 'Timber, roofing sheets and accessories.',
+      pt: 'Para pavimentação de espaços exteriores.',
+      en: 'For paving outdoor areas.',
     },
     description: {
-      pt: 'Materiais para estruturas de cobertura, cofragem e carpintaria.',
-      en: 'Materials for roof structures, formwork and carpentry.',
+      pt: 'Produzimos e fornecemos pavês para pavimentação de pátios, passeios, acessos, quintais e outros espaços exteriores. Consulte-nos sobre os modelos e cores disponíveis.',
+      en: 'We produce and supply pavers for patios, pavements, driveways, yards and other outdoor areas. Ask us about the models and colours available.',
     },
-  },
-  {
-    id: 'plumbing',
-    status: 'draft',
-    icon: Wrench,
-    title: { pt: 'Canalização e saneamento', en: 'Plumbing and sanitation' },
-    summary: {
-      pt: 'Tubagens, acessórios e louça sanitária.',
-      en: 'Pipes, fittings and sanitary ware.',
-    },
-    description: {
-      pt: 'Soluções para redes de água, esgoto e instalações sanitárias.',
-      en: 'Solutions for water supply, drainage and sanitary installations.',
-    },
-  },
-  {
-    id: 'electrical',
-    status: 'draft',
-    icon: Plug,
-    title: { pt: 'Material eléctrico', en: 'Electrical supplies' },
-    summary: {
-      pt: 'Cabos, quadros, tomadas e iluminação.',
-      en: 'Cables, distribution boards, sockets and lighting.',
-    },
-    description: {
-      pt: 'Material para instalações eléctricas residenciais e comerciais.',
-      en: 'Supplies for residential and commercial electrical installations.',
-    },
-  },
-  {
-    id: 'finishes',
-    status: 'draft',
-    icon: PaintBucket,
-    title: { pt: 'Tintas e acabamentos', en: 'Paints and finishes' },
-    summary: {
-      pt: 'Tintas, revestimentos cerâmicos e impermeabilização.',
-      en: 'Paints, ceramic tiles and waterproofing.',
-    },
-    description: {
-      pt: 'Produtos para acabamentos interiores e exteriores.',
-      en: 'Products for interior and exterior finishes.',
-    },
-  },
-  {
-    id: 'hardware',
-    status: 'draft',
-    icon: Hammer,
-    title: { pt: 'Ferragens e ferramentas', en: 'Hardware and tools' },
-    summary: {
-      pt: 'Ferragens, fixações, ferramentas e EPI.',
-      en: 'Hardware, fasteners, tools and PPE.',
-    },
-    description: {
-      pt: 'Tudo o que a obra precisa no dia-a-dia, incluindo equipamento de protecção individual.',
-      en: 'Everything a site needs day to day, including personal protective equipment.',
+    image: {
+      src: '/images/site/gallery/pavers-stack-3.webp',
+      alt: {
+        pt: 'Pavês empilhados no estaleiro, prontos para fornecimento',
+        en: 'Pavers stacked in the yard, ready for supply',
+      },
     },
   },
 ];
 
-/** Supply services around the materials. ⚠ Proposed — confirm with client. */
+/** Production capacity (profile §7.3): a nominal figure, always shown with its caveat. */
+export const productionCapacity: { value: Localized; label: Localized; note: Localized } = {
+  value: { pt: 'até 8.000', en: 'up to 8,000' },
+  label: { pt: 'blocos por dia', en: 'blocks per day' },
+  note: {
+    pt: 'Capacidade nominal indicada pela empresa, sujeita à disponibilidade de matéria-prima, equipamentos, energia, mão-de-obra e às condições de produção.',
+    en: 'Nominal capacity stated by the company, subject to the availability of raw materials, equipment, power and labour, and to production conditions.',
+  },
+};
+
+/** How supply works (profile §8). */
 export const supplyServices: CatalogueItem[] = [
   {
-    id: 'site-delivery',
-    status: 'draft',
-    icon: Truck,
-    title: { pt: 'Entrega em obra', en: 'On-site delivery' },
-    summary: { pt: 'Transporte até ao local da obra.', en: 'Transport to your site.' },
+    id: 'orders',
+    status: 'published',
+    icon: ClipboardList,
+    title: { pt: 'Encomendas à medida', en: 'Orders to specification' },
+    summary: { pt: 'Conforme o acordado.', en: 'As agreed.' },
     description: {
-      pt: 'Entregamos os materiais directamente no local da obra, conforme o planeamento acordado.',
-      en: 'We deliver materials directly to your site, according to the agreed schedule.',
+      pt: 'Recepção e preparação de encomendas, conforme as especificações acordadas.',
+      en: 'Orders taken and prepared to the agreed specifications.',
     },
   },
   {
-    id: 'bill-of-quantities',
-    status: 'draft',
-    icon: FileText,
-    title: { pt: 'Cotação por lista de materiais', en: 'Quotes from your materials list' },
-    summary: {
-      pt: 'Envie a lista ou o mapa de quantidades.',
-      en: 'Send your list or bill of quantities.',
-    },
-    description: {
-      pt: 'Preparamos uma cotação completa a partir da sua lista de materiais ou mapa de quantidades.',
-      en: 'We prepare a complete quote from your materials list or bill of quantities.',
-    },
-  },
-  {
-    id: 'b2b',
-    status: 'draft',
+    id: 'clients',
+    status: 'published',
     icon: Building,
-    title: { pt: 'Fornecimento a empresas', en: 'Supply to businesses' },
-    summary: {
-      pt: 'Empreiteiros, promotores e instituições.',
-      en: 'Contractors, developers and institutions.',
-    },
+    title: { pt: 'Para todo o tipo de cliente', en: 'For every kind of client' },
+    summary: { pt: 'Particulares e empresas.', en: 'Individuals and businesses.' },
     description: {
-      pt: 'Fornecimento regular e programado para empresas de construção e projectos de maior dimensão.',
-      en: 'Regular, scheduled supply for construction companies and larger projects.',
+      pt: 'Fornecimento a clientes particulares, empreiteiros, empresas, revendedores e instituições.',
+      en: 'Supply to private clients, contractors, companies, resellers and institutions.',
+    },
+  },
+  {
+    id: 'information',
+    status: 'published',
+    icon: Info,
+    title: { pt: 'Informação ao cliente', en: 'Clear information' },
+    summary: { pt: 'Antes de encomendar.', en: 'Before you order.' },
+    description: {
+      pt: 'Informação sobre produtos, quantidades disponíveis e condições de aquisição.',
+      en: 'Information on products, available quantities and purchase conditions.',
+    },
+  },
+  {
+    id: 'volume',
+    status: 'published',
+    icon: Boxes,
+    title: { pt: 'Quantidades acordadas', en: 'Agreed quantities' },
+    summary: { pt: 'Conforme capacidade e stock.', en: 'Subject to capacity and stock.' },
+    description: {
+      pt: 'Fornecimento em quantidades acordadas, sujeito à capacidade de produção e ao stock.',
+      en: 'Supply in agreed quantities, subject to production capacity and stock.',
     },
   },
 ];
 
-/** How an order works. ⚠ Proposed — confirm with client. */
+/** Commercial conditions note (profile §8), shown with the services. */
+export const supplyConditions: Localized = {
+  pt: 'O transporte, a entrega na obra, o carregamento, os prazos de fornecimento, as formas de pagamento, os preços e a área geográfica de cobertura são confirmados caso a caso e comunicados ao cliente antes da aceitação da encomenda.',
+  en: 'Transport, delivery to site, loading, lead times, payment methods, prices and the area covered are confirmed case by case and communicated to the client before the order is accepted.',
+};
+
+/** How an order works (derived from profile §8). */
 export const supplyProcess: TextBlock[] = [
   {
     id: 'request',
-    status: 'draft',
-    icon: ClipboardList,
+    status: 'published',
+    icon: FileText,
     title: { pt: 'Pedido', en: 'Request' },
     description: {
-      pt: 'Envie a lista de materiais, quantidades e local de entrega.',
-      en: 'Send your materials list, quantities and delivery location.',
+      pt: 'Indique o produto, as quantidades e o local da obra.',
+      en: 'Tell us the product, quantities and site location.',
     },
   },
   {
-    id: 'quote',
-    status: 'draft',
-    icon: FileText,
-    title: { pt: 'Cotação', en: 'Quote' },
+    id: 'conditions',
+    status: 'published',
+    icon: Info,
+    title: { pt: 'Condições', en: 'Conditions' },
     description: {
-      pt: 'Recebe uma cotação detalhada com preços e prazos de entrega.',
-      en: 'Receive a detailed quote with prices and delivery times.',
+      pt: 'Informamos a disponibilidade, o preço, os prazos e as condições de fornecimento.',
+      en: 'We confirm availability, price, lead time and supply conditions.',
     },
   },
   {
-    id: 'confirmation',
-    status: 'draft',
+    id: 'acceptance',
+    status: 'published',
     icon: Handshake,
-    title: { pt: 'Confirmação', en: 'Confirmation' },
+    title: { pt: 'Aceitação', en: 'Acceptance' },
     description: {
-      pt: 'Confirmação da encomenda e agendamento da entrega.',
-      en: 'Order confirmation and delivery scheduling.',
+      pt: 'A encomenda é aceite depois de acordadas as condições.',
+      en: 'The order is accepted once the conditions are agreed.',
     },
   },
   {
-    id: 'delivery',
-    status: 'draft',
+    id: 'preparation',
+    status: 'published',
+    icon: Factory,
+    title: { pt: 'Preparação', en: 'Preparation' },
+    description: {
+      pt: 'Preparamos a encomenda conforme as especificações acordadas.',
+      en: 'We prepare the order to the agreed specifications.',
+    },
+  },
+  {
+    id: 'supply',
+    status: 'published',
     icon: Truck,
-    title: { pt: 'Entrega', en: 'Delivery' },
+    title: { pt: 'Fornecimento', en: 'Supply' },
     description: {
-      pt: 'Os materiais são entregues no local e na data acordados.',
-      en: 'Materials are delivered at the agreed place and date.',
-    },
-  },
-  {
-    id: 'follow-up',
-    status: 'draft',
-    icon: PhoneCall,
-    title: { pt: 'Acompanhamento', en: 'Follow-up' },
-    description: {
-      pt: 'Apoio contínuo para novas encomendas e reposições.',
-      en: 'Ongoing support for new orders and restocking.',
+      pt: 'Fornecimento nas condições e no prazo acordados.',
+      en: 'Supply on the agreed terms and timeline.',
     },
   },
 ];
 
-/** Quality commitments for the materials supplied. ⚠ Proposed — confirm with client. */
+/** Quality of the products supplied (profile §9). */
 export const supplyQuality: TextBlock[] = [
   {
-    id: 'materials',
-    status: 'draft',
-    icon: CircleCheck,
-    title: { pt: 'Materiais de qualidade', en: 'Quality materials' },
+    id: 'raw-materials',
+    status: 'published',
+    icon: Mountain,
+    title: { pt: 'Matérias-primas', en: 'Raw materials' },
     description: {
-      pt: 'Trabalhamos com fornecedores seleccionados e materiais adequados a cada aplicação.',
-      en: 'We work with selected suppliers and materials suited to each application.',
+      pt: 'Selecção adequada das matérias-primas utilizadas na produção.',
+      en: 'Careful selection of the raw materials used in production.',
     },
   },
   {
-    id: 'handling',
-    status: 'draft',
-    icon: Blocks,
-    title: { pt: 'Armazenamento e transporte', en: 'Storage and transport' },
+    id: 'production-control',
+    status: 'published',
+    icon: ClipboardCheck,
+    title: { pt: 'Controlo da produção', en: 'Production control' },
     description: {
-      pt: 'Manuseamento e transporte cuidadosos para que os materiais cheguem em boas condições.',
-      en: 'Careful handling and transport so materials arrive in good condition.',
+      pt: 'Controlo das etapas de produção e armazenamento correcto dos produtos.',
+      en: 'Control of each production stage and correct storage of products.',
     },
   },
   {
-    id: 'reliability',
-    status: 'draft',
-    icon: Truck,
-    title: { pt: 'Cumprimento de prazos', en: 'On-time delivery' },
+    id: 'verification',
+    status: 'published',
+    icon: PackageCheck,
+    title: { pt: 'Verificação', en: 'Verification' },
     description: {
-      pt: 'Entregas planeadas de acordo com o ritmo da sua obra.',
-      en: 'Deliveries planned around the pace of your project.',
+      pt: 'Verificação dos produtos antes do fornecimento.',
+      en: 'Products checked before they are supplied.',
     },
   },
 ];
 
-/** Photos of the company's materials and operation (processed from the client's originals in assets-src/images). */
+/** Photos of the company's materials and operation. */
 export const materialsMedia: { overview: ImageAsset; gallery: ImageAsset[] } = {
   overview: {
     src: '/images/site/pavers.webp',
     alt: { pt: 'Pavês empilhados prontos para entrega', en: 'Stacked pavers ready for delivery' },
   },
-  gallery: [
-    {
-      src: '/images/site/gallery/block-machine.webp',
-      alt: { pt: 'Máquina de produção de blocos', en: 'Block-making machine' },
-    },
-    {
-      src: '/images/site/gallery/block-yard.webp',
-      alt: {
-        pt: 'Blocos de cimento em cura no estaleiro',
-        en: 'Concrete blocks curing in the yard',
-      },
-    },
-    {
-      src: '/images/site/gallery/blocks-stack.webp',
-      alt: { pt: 'Blocos de cimento empilhados', en: 'Stacked concrete blocks' },
-    },
-    {
-      src: '/images/site/gallery/pavers-yard.webp',
-      alt: { pt: 'Pavês empilhados no estaleiro', en: 'Pavers stacked in the yard' },
-    },
-    {
-      src: '/images/site/gallery/paver-detail.webp',
-      alt: { pt: 'Detalhe de um pavê', en: 'Close-up of a paver' },
-    },
-    {
-      src: '/images/site/gallery/transport.webp',
-      alt: { pt: 'Transporte de equipamento em camião', en: 'Equipment transported by truck' },
-    },
-  ],
+  gallery: galleryImages.filter((image) => image.featured),
 };

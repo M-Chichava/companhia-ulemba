@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { Clock, Mail, MapPin, Phone } from 'lucide-react';
+import { Clock, Factory, Mail, MapPin, Phone } from 'lucide-react';
 import { LinkedInIcon } from '@/components/ui/BrandIcons';
 import Container from '@/components/ui/Container';
 import OpenStatusBadge from '@/components/ui/OpenStatusBadge';
@@ -24,7 +24,7 @@ function Footer() {
     <footer className="dark relative overflow-hidden border-t border-line bg-band text-fg-muted">
       <div aria-hidden className="bg-blueprint absolute inset-0 opacity-40" />
       <Container className="relative grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-12">
-        <div className="lg:col-span-5">
+        <div className="lg:col-span-4">
           <div className="flex items-center gap-4">
             <img src={assetUrl(site.logoMark)} alt="" width={64} height={64} className="size-16" />
             <span className="font-display text-xl tracking-[0.12em] text-fg uppercase">
@@ -34,11 +34,11 @@ function Footer() {
           <p className="mt-6 max-w-sm leading-relaxed">{localize(company.intro)}</p>
         </div>
 
-        <nav aria-labelledby="footer-nav" className="lg:col-span-3">
+        <nav aria-labelledby="footer-nav" className="lg:col-span-4">
           <h2 id="footer-nav" className="eyebrow text-accent">
             {t('footer.navigation')}
           </h2>
-          <ul className="mt-5 space-y-3">
+          <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3">
             {NAV_ITEMS.map(({ to, labelKey }) => (
               <li key={to}>
                 <Link to={to} className="transition-colors hover:text-accent">
@@ -74,11 +74,32 @@ function Footer() {
                 <Pending />
               )}
             </li>
+            {contacts.commercialEmail && (
+              <li className="flex items-start gap-3">
+                <Mail aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />
+                <span className="sr-only">{t('contact.commercialEmail')}: </span>
+                <a
+                  href={`mailto:${contacts.commercialEmail}`}
+                  className="break-all hover:text-accent"
+                >
+                  {contacts.commercialEmail}
+                </a>
+              </li>
+            )}
             <li className="flex items-start gap-3">
               <MapPin aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />
               <span className="sr-only">{t('contact.address')}: </span>
               {contacts.address ? <span>{localize(contacts.address)}</span> : <Pending />}
             </li>
+            {contacts.yard && (
+              <li className="flex items-start gap-3">
+                <Factory aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />
+                <span>
+                  <span className="sr-only">{t('contact.yard')}: </span>
+                  {localize(contacts.yard)}
+                </span>
+              </li>
+            )}
             {contacts.hours && (
               <li className="flex items-start gap-3">
                 <Clock aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />

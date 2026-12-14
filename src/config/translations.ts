@@ -13,6 +13,15 @@ export const translations = {
   'nav.materials': { pt: 'Materiais de Construção', en: 'Construction Materials' },
   'nav.projects': { pt: 'Projectos', en: 'Projects' },
   'nav.contact': { pt: 'Contactos', en: 'Contact' },
+  'nav.gallery': { pt: 'Galeria', en: 'Gallery' },
+  'nav.news': { pt: 'Notícias', en: 'News' },
+  'nav.opportunities': { pt: 'Parcerias', en: 'Partnerships' },
+  'nav.tenders': { pt: 'Concursos', en: 'Tenders' },
+  'nav.careers': { pt: 'Recrutamento', en: 'Careers' },
+  'nav.documents': { pt: 'Documentos', en: 'Documents' },
+  'nav.group.company': { pt: 'Empresa', en: 'Company' },
+  'nav.group.activities': { pt: 'Actividades', en: 'What we do' },
+  'nav.group.opportunities': { pt: 'Oportunidades', en: 'Opportunities' },
   'nav.privacy': { pt: 'Política de Privacidade', en: 'Privacy Policy' },
   'nav.cookies': { pt: 'Política de Cookies', en: 'Cookie Policy' },
 
@@ -22,6 +31,10 @@ export const translations = {
   'common.requestQuote': { pt: 'Pedir cotação', en: 'Request a quote' },
   'common.contactUs': { pt: 'Contacte-nos', en: 'Contact us' },
   'common.viewAll': { pt: 'Ver todos', en: 'View all' },
+  'common.readMore': { pt: 'Ler mais', en: 'Read more' },
+  'common.download': { pt: 'Descarregar', en: 'Download' },
+  'common.open': { pt: 'Abrir', en: 'Open' },
+  'common.reference': { pt: 'Referência', en: 'Reference' },
   'common.pending': { pt: 'Por fornecer', en: 'To be provided' },
   'common.imagePending': { pt: 'Imagem por fornecer', en: 'Image pending' },
   'common.close': { pt: 'Fechar', en: 'Close' },
@@ -109,9 +122,10 @@ export const translations = {
 
   // Home
   'home.hero.eyebrow': {
-    pt: 'Serviços · Comércio · Logística',
-    en: 'Services · Trading · Logistics',
+    pt: 'Blocos de cimento · Pavês · Zavala, Inhambane',
+    en: 'Concrete blocks · Pavers · Zavala, Inhambane',
   },
+  'home.facts': { pt: 'Em números', en: 'At a glance' },
   'home.hero.areas': { pt: 'Áreas de negócio', en: 'Business areas' },
   'home.hero.secondary': { pt: 'Ver materiais', en: 'View materials' },
   'home.hero.scroll': { pt: 'Descer', en: 'Scroll' },
@@ -122,14 +136,19 @@ export const translations = {
   },
   'home.areas.eyebrow': { pt: 'Áreas de negócio', en: 'Business areas' },
   'home.areas.title': {
-    pt: 'Três sectores, um só parceiro',
-    en: 'Three sectors, one partner',
+    pt: 'Uma empresa, várias actividades',
+    en: 'One company, several activities',
   },
   'home.materials.eyebrow': { pt: 'Materiais', en: 'Materials' },
   'home.materials.title': {
-    pt: 'Materiais de construção',
-    en: 'Construction materials',
+    pt: 'Blocos de cimento e pavês',
+    en: 'Concrete blocks and pavers',
   },
+  'home.gallery.eyebrow': { pt: 'Galeria', en: 'Gallery' },
+  'home.gallery.title': { pt: 'Do nosso estaleiro', en: 'From our yard' },
+  'home.gallery.more': { pt: 'Ver galeria', en: 'View gallery' },
+  'home.news.eyebrow': { pt: 'Notícias', en: 'News' },
+  'home.news.title': { pt: 'Últimas notícias', en: 'Latest news' },
   'home.projects.eyebrow': { pt: 'Portfólio', en: 'Portfolio' },
   'home.projects.title': { pt: 'Obras que fornecemos', en: 'Projects we supply' },
   'home.values.eyebrow': { pt: 'Diferenciais', en: 'Why us' },
@@ -142,8 +161,8 @@ export const translations = {
     en: 'How can we help?',
   },
   'cta.text': {
-    pt: 'Conte-nos o que precisa — materiais, serviços ou logística — e receba uma proposta adaptada.',
-    en: 'Tell us what you need — materials, services or logistics — and receive a tailored proposal.',
+    pt: 'Diga-nos de que blocos ou pavês precisa, em que quantidade e para onde, e responderemos com a disponibilidade e as condições de fornecimento.',
+    en: 'Tell us which blocks or pavers you need, how many and where, and we will reply with availability and supply conditions.',
   },
 
   // About
@@ -153,6 +172,27 @@ export const translations = {
   },
   'about.intro.eyebrow': { pt: 'A empresa', en: 'The company' },
   'about.intro.title': { pt: 'Quem é a Companhia Ulemba', en: 'Who is Companhia Ulemba' },
+  'about.profile': { pt: 'Perfil institucional (PDF)', en: 'Company profile (PDF)' },
+  'about.facts.founded': { pt: 'Constituição', en: 'Incorporated' },
+  'about.facts.capital': { pt: 'Capital social', en: 'Share capital' },
+  'about.facts.yard': { pt: 'Estaleiro', en: 'Production yard' },
+  'about.message.eyebrow': { pt: 'Mensagem', en: 'Message' },
+  'about.message.title': {
+    pt: 'Mensagem da Administração',
+    en: 'Message from the Administration',
+  },
+  'about.history.founded': { pt: 'Constituição da empresa', en: 'Company incorporated' },
+  'about.history.today': { pt: 'Hoje', en: 'Today' },
+  'about.structure.eyebrow': { pt: 'Organização', en: 'Organisation' },
+  'about.structure.title': { pt: 'Estrutura organizacional', en: 'Organisational structure' },
+  'about.structure.functions': { pt: 'Áreas funcionais', en: 'Functional areas' },
+  'about.structure.activities': { pt: 'Outras actividades', en: 'Other activities' },
+  'about.clients.eyebrow': { pt: 'Clientes e parceiros', en: 'Clients and partners' },
+  'about.clients.title': { pt: 'A quem servimos', en: 'Who we serve' },
+  'about.partners.title': {
+    pt: 'Clientes e parceiros de referência',
+    en: 'Reference clients and partners',
+  },
   'about.history.eyebrow': { pt: 'Percurso', en: 'Our story' },
   'about.history.title': { pt: 'A nossa história', en: 'Our history' },
   'about.history.pending': {
@@ -173,14 +213,14 @@ export const translations = {
 
   // Business areas
   'areas.banner': {
-    pt: 'Prestação de serviços, comércio e logística, com o fornecimento de materiais de construção como pilar principal.',
-    en: 'Services, trading and logistics, with construction materials supply as the main pillar.',
+    pt: 'Várias actividades, lideradas pela produção e fornecimento de blocos de cimento e pavês.',
+    en: 'Several activities, led by the production and supply of concrete blocks and pavers.',
   },
   'areas.overview.eyebrow': { pt: 'Visão geral', en: 'Overview' },
   'areas.overview.title': { pt: 'Onde actuamos', en: 'Where we operate' },
   'areas.overview.text': {
-    pt: 'A Companhia Ulemba actua no sector de prestação de serviços, comércio e logística. O fornecimento de materiais de construção é a nossa área estratégica principal.',
-    en: 'Companhia Ulemba operates in the services, trading and logistics sector. Construction materials supply is our main strategic area.',
+    pt: 'A Companhia Ulemba desenvolve actividades empresariais em diferentes áreas. A produção e o fornecimento de blocos de cimento e pavês são a nossa actividade principal; panificação, rent-a-car e importação e exportação completam a nossa actuação.',
+    en: 'Companhia Ulemba operates in several business areas. The production and supply of concrete blocks and pavers is our main activity, complemented by baking, car rental, and import and export.',
   },
   'areas.primary': { pt: 'Área principal', en: 'Main area' },
   'areas.explore': { pt: 'Explorar área', en: 'Explore area' },
@@ -197,8 +237,8 @@ export const translations = {
 
   // Construction materials
   'materials.banner': {
-    pt: 'Do cimento às ferragens: os materiais de que a sua obra precisa, entregues no local.',
-    en: 'From cement to hardware: the materials your project needs, delivered to site.',
+    pt: 'Blocos de cimento e pavês produzidos no nosso estaleiro em Quissico, Distrito de Zavala.',
+    en: 'Concrete blocks and pavers made at our yard in Quissico, Zavala District.',
   },
   'materials.overview.eyebrow': { pt: 'Fornecimento', en: 'Supply' },
   'materials.overview.title': {
@@ -206,22 +246,25 @@ export const translations = {
     en: 'A trusted partner to supply your project',
   },
   'materials.overview.text': {
-    pt: 'O fornecimento de materiais de construção é o foco estratégico da Companhia Ulemba. Trabalhamos para que cada obra receba os materiais certos, no momento certo e ao preço justo.',
-    en: 'Construction materials supply is the strategic focus of Companhia Ulemba. We work to ensure every project receives the right materials, at the right time and at a fair price.',
+    pt: 'A produção e o fornecimento de blocos de cimento e pavês são a actividade principal da Companhia Ulemba. Servimos construtores, empreiteiros, revendedores, instituições e clientes particulares, em obras de construção, vedação, reabilitação e pavimentação.',
+    en: 'The production and supply of concrete blocks and pavers is Companhia Ulemba’s main activity. We serve builders, contractors, resellers, institutions and private clients, for construction, boundary walls, rehabilitation and paving.',
   },
-  'materials.categories.eyebrow': { pt: 'Catálogo', en: 'Catalogue' },
-  'materials.categories.title': { pt: 'O que fornecemos', en: 'What we supply' },
+  'materials.categories.eyebrow': { pt: 'Produtos', en: 'Products' },
+  'materials.categories.title': { pt: 'O que produzimos', en: 'What we make' },
+  'materials.capacity': { pt: 'Capacidade de produção', en: 'Production capacity' },
+  'materials.conditions': { pt: 'Condições de fornecimento', en: 'Supply conditions' },
   'materials.categories.empty': {
     pt: 'O catálogo de materiais será publicado brevemente. Contacte-nos para saber como podemos ajudar.',
     en: 'Our materials catalogue will be published soon. Contact us to find out how we can help.',
   },
   'materials.gallery.eyebrow': { pt: 'Galeria', en: 'Gallery' },
+  'materials.gallery.more': { pt: 'Ver galeria completa', en: 'View the full gallery' },
   'materials.gallery.title': {
     pt: 'Do estaleiro para a sua obra',
     en: 'From our yard to your site',
   },
   'materials.services.eyebrow': { pt: 'Serviços', en: 'Services' },
-  'materials.services.title': { pt: 'Mais do que materiais', en: 'More than materials' },
+  'materials.services.title': { pt: 'Como fornecemos', en: 'How we supply' },
   'materials.process.eyebrow': { pt: 'Processo', en: 'Process' },
   'materials.process.title': { pt: 'Como encomendar', en: 'How to order' },
   'materials.quality.eyebrow': { pt: 'Compromisso', en: 'Commitment' },
@@ -230,8 +273,8 @@ export const translations = {
   'materials.projects.title': { pt: 'Obras que fornecemos', en: 'Projects we supply' },
   'materials.cta.title': { pt: 'Peça uma cotação', en: 'Request a quote' },
   'materials.cta.text': {
-    pt: 'Envie a sua lista de materiais e responderemos com preços e prazos de entrega.',
-    en: 'Send your materials list and we will reply with prices and delivery times.',
+    pt: 'Indique o produto, a quantidade e o local da obra, e responderemos com a disponibilidade, o preço e as condições de fornecimento.',
+    en: 'Tell us the product, quantity and site location, and we will reply with availability, price and supply conditions.',
   },
 
   // Projects
@@ -271,7 +314,9 @@ export const translations = {
   'contact.info.title': { pt: 'Contactos', en: 'Contact details' },
   'contact.phone': { pt: 'Telefone', en: 'Phone' },
   'contact.email': { pt: 'Email', en: 'Email' },
-  'contact.address': { pt: 'Localização', en: 'Address' },
+  'contact.address': { pt: 'Sede', en: 'Head office' },
+  'contact.commercialEmail': { pt: 'Email comercial', en: 'Sales email' },
+  'contact.yard': { pt: 'Estaleiro de produção', en: 'Production yard' },
   'contact.hours': { pt: 'Horário', en: 'Hours' },
   'hours.open': { pt: 'Aberto agora', en: 'Open now' },
   'hours.closed': { pt: 'Fechado agora', en: 'Closed now' },
@@ -302,14 +347,14 @@ export const translations = {
   'form.email': { pt: 'Email', en: 'Email' },
   'form.phone': { pt: 'Telefone', en: 'Phone' },
   'form.company': { pt: 'Empresa', en: 'Company' },
-  'form.service': { pt: 'Categoria de materiais', en: 'Material category' },
-  'form.service.placeholder': { pt: 'Seleccione uma categoria', en: 'Select a category' },
+  'form.service': { pt: 'Produto', en: 'Product' },
+  'form.service.placeholder': { pt: 'Seleccione um produto', en: 'Select a product' },
   'form.service.other': { pt: 'Outra / várias', en: 'Other / several' },
-  'form.location': { pt: 'Local de entrega', en: 'Delivery location' },
+  'form.location': { pt: 'Local da obra', en: 'Site location' },
   'form.message': { pt: 'Mensagem', en: 'Message' },
   'form.message.quoteHint': {
-    pt: 'Indique os materiais, quantidades e prazo de entrega pretendido.',
-    en: 'List the materials, quantities and desired delivery date.',
+    pt: 'Indique os produtos, as quantidades e o prazo pretendido.',
+    en: 'List the products, quantities and the date you need them by.',
   },
   'form.consent': {
     pt: 'Autorizo a Companhia Ulemba a utilizar estes dados para responder ao meu pedido.',
@@ -337,6 +382,179 @@ export const translations = {
     en: 'Sending through this form is not active yet. In the meantime, contact us via WhatsApp or email:',
   },
 
+  // Gallery
+  'gallery.banner': {
+    pt: 'A nossa produção, os nossos produtos e o estaleiro de Quissico, em imagens.',
+    en: 'Our production, our products and the Quissico yard, in pictures.',
+  },
+  'gallery.filter': { pt: 'Categoria', en: 'Category' },
+  'gallery.all': { pt: 'Todas', en: 'All' },
+  'gallery.count': { pt: 'fotografia(s)', en: 'photo(s)' },
+  'gallery.photos': { pt: 'Fotografias', en: 'Photos' },
+  'gallery.videos.eyebrow': { pt: 'Vídeos', en: 'Videos' },
+  'gallery.videos.title': { pt: 'Em movimento', en: 'In motion' },
+  'gallery.empty': {
+    pt: 'As fotografias serão publicadas brevemente.',
+    en: 'Photos will be published soon.',
+  },
+
+  // News
+  'news.banner': {
+    pt: 'Notícias e actualizações da Companhia Ulemba.',
+    en: 'News and updates from Companhia Ulemba.',
+  },
+  'news.empty.title': { pt: 'Ainda sem notícias', en: 'No news yet' },
+  'news.empty.text': {
+    pt: 'As notícias e actualizações da empresa serão publicadas nesta página. Acompanhe-nos também no LinkedIn.',
+    en: 'Company news and updates will be published on this page. You can also follow us on LinkedIn.',
+  },
+  'news.follow': { pt: 'Seguir no LinkedIn', en: 'Follow on LinkedIn' },
+
+  // Opportunities and partnerships
+  'opportunities.title': { pt: 'Oportunidades e Parcerias', en: 'Opportunities and Partnerships' },
+  'opportunities.banner': {
+    pt: 'Trabalhe connosco: parcerias, concursos e oportunidades de emprego.',
+    en: 'Work with us: partnerships, tenders and job opportunities.',
+  },
+  'opportunities.intro.eyebrow': { pt: 'Parcerias', en: 'Partnerships' },
+  'opportunities.intro.title': { pt: 'Vamos crescer juntos', en: 'Let’s grow together' },
+  'opportunities.areas.eyebrow': { pt: 'Áreas de parceria', en: 'Partnership areas' },
+  'opportunities.areas.title': {
+    pt: 'Com quem queremos trabalhar',
+    en: 'Who we want to work with',
+  },
+  'opportunities.more.eyebrow': { pt: 'Oportunidades', en: 'Opportunities' },
+  'opportunities.more.title': {
+    pt: 'Outras formas de trabalhar connosco',
+    en: 'More ways to work with us',
+  },
+  'opportunities.tenders.text': {
+    pt: 'Concursos públicos e privados e convites à apresentação de propostas.',
+    en: 'Public and private tenders and calls for proposals.',
+  },
+  'opportunities.careers.text': {
+    pt: 'Vagas de emprego e candidaturas espontâneas.',
+    en: 'Job openings and spontaneous applications.',
+  },
+  'opportunities.propose.title': { pt: 'Propor uma parceria', en: 'Propose a partnership' },
+  'opportunities.propose.text': {
+    pt: 'Apresente-se e envie a sua proposta pelo formulário de contacto.',
+    en: 'Introduce yourself and send your proposal through the contact form.',
+  },
+  'opportunities.cta.title': {
+    pt: 'Tem uma proposta de parceria?',
+    en: 'Have a partnership proposal?',
+  },
+  'opportunities.cta.text': {
+    pt: 'Conte-nos quem é e o que propõe. Responderemos com a maior brevidade possível.',
+    en: 'Tell us who you are and what you propose. We will reply as soon as possible.',
+  },
+
+  // Tenders
+  'tenders.banner': {
+    pt: 'Concursos públicos e privados e convites à apresentação de propostas.',
+    en: 'Public and private tenders and calls for proposals.',
+  },
+  'tenders.filter.status': { pt: 'Estado', en: 'Status' },
+  'tenders.filter.all': { pt: 'Todos', en: 'All' },
+  'tenders.open': { pt: 'Aberto', en: 'Open' },
+  'tenders.closed': { pt: 'Encerrado', en: 'Closed' },
+  'tenders.kind.public': { pt: 'Público', en: 'Public' },
+  'tenders.kind.private': { pt: 'Privado', en: 'Private' },
+  'tenders.published': { pt: 'Publicado em', en: 'Published' },
+  'tenders.deadline': { pt: 'Prazo', en: 'Deadline' },
+  'tenders.document': { pt: 'Documento do concurso', en: 'Tender document' },
+  'tenders.enquire': { pt: 'Pedir esclarecimentos', en: 'Ask a question' },
+  'tenders.subject': { pt: 'Concurso', en: 'Tender' },
+  'tenders.results': { pt: 'concurso(s)', en: 'tender(s)' },
+  'tenders.empty.title': { pt: 'Sem concursos publicados', en: 'No tenders published' },
+  'tenders.empty.text': {
+    pt: 'De momento não há concursos. Os próximos serão anunciados nesta página.',
+    en: 'There are no tenders at the moment. Upcoming ones will be announced on this page.',
+  },
+  'tenders.emptyFiltered': {
+    pt: 'Nenhum concurso corresponde ao filtro seleccionado.',
+    en: 'No tenders match the selected filter.',
+  },
+  'tenders.how.eyebrow': { pt: 'Como participar', en: 'How to take part' },
+  'tenders.how.title': { pt: 'Participar num concurso', en: 'Taking part in a tender' },
+  'tenders.how.1': {
+    pt: 'Consulte o anúncio e descarregue os documentos do concurso.',
+    en: 'Read the notice and download the tender documents.',
+  },
+  'tenders.how.2': {
+    pt: 'Envie as suas dúvidas por email, indicando a referência do concurso.',
+    en: 'Email any questions, quoting the tender reference.',
+  },
+  'tenders.how.3': {
+    pt: 'Submeta a sua proposta conforme as instruções do anúncio, dentro do prazo.',
+    en: 'Submit your proposal as the notice instructs, before the deadline.',
+  },
+
+  // Careers
+  'careers.banner': {
+    pt: 'Junte-se à equipa da Companhia Ulemba.',
+    en: 'Join the Companhia Ulemba team.',
+  },
+  'careers.openings.eyebrow': { pt: 'Vagas', en: 'Openings' },
+  'careers.openings.title': { pt: 'Vagas abertas', en: 'Open positions' },
+  'careers.empty.title': {
+    pt: 'Sem vagas abertas de momento',
+    en: 'No open positions right now',
+  },
+  'careers.empty.text': {
+    pt: 'As novas oportunidades de emprego serão publicadas nesta página.',
+    en: 'New job opportunities will be published on this page.',
+  },
+  'careers.location': { pt: 'Local', en: 'Location' },
+  'careers.type': { pt: 'Regime', en: 'Type' },
+  'careers.deadline': { pt: 'Candidaturas até', en: 'Apply by' },
+  'careers.responsibilities': { pt: 'Responsabilidades', en: 'Responsibilities' },
+  'careers.requirements': { pt: 'Requisitos', en: 'Requirements' },
+  'careers.details': { pt: 'Ver detalhes', en: 'View details' },
+  'careers.apply': { pt: 'Candidatar-me por email', en: 'Apply by email' },
+  'careers.applyHint': {
+    pt: 'Envie o seu CV e uma carta de apresentação, com a referência da vaga no assunto.',
+    en: 'Send your CV and a cover letter, with the job reference in the subject line.',
+  },
+  'careers.subject': { pt: 'Candidatura', en: 'Application' },
+  'careers.spontaneous.title': { pt: 'Candidatura espontânea', en: 'Spontaneous application' },
+  'careers.spontaneous.text': {
+    pt: 'Não encontrou uma vaga adequada? Envie-nos o seu CV, indicando a sua área de interesse, para ser considerado em futuras oportunidades.',
+    en: 'No suitable opening? Send us your CV and your area of interest, to be considered for future opportunities.',
+  },
+  'careers.spontaneous.button': { pt: 'Enviar CV por email', en: 'Send your CV by email' },
+  'careers.spontaneous.subject': {
+    pt: 'Candidatura espontânea',
+    en: 'Spontaneous application',
+  },
+
+  // Documents
+  'documents.banner': {
+    pt: 'Dados da empresa, certificados, licenças e documentos institucionais.',
+    en: 'Company details, certificates, licences and institutional documents.',
+  },
+  'documents.identity.eyebrow': { pt: 'Identificação', en: 'Identification' },
+  'documents.identity.title': { pt: 'Dados da empresa', en: 'Company details' },
+  'documents.field.name': { pt: 'Denominação social', en: 'Registered name' },
+  'documents.field.registry': { pt: 'Número de registo', en: 'Registration number' },
+  'documents.field.nuit': { pt: 'NUIT', en: 'Tax ID (NUIT)' },
+  'documents.field.founded': { pt: 'Data de constituição', en: 'Date of incorporation' },
+  'documents.field.capital': { pt: 'Capital social', en: 'Share capital' },
+  'documents.field.administrator': { pt: 'Administrador', en: 'Administrator' },
+  'documents.files.eyebrow': { pt: 'Documentos', en: 'Documents' },
+  'documents.files.title': { pt: 'Para consulta e download', en: 'To view and download' },
+  'documents.issued': { pt: 'Emitido em', en: 'Issued' },
+  'documents.empty.title': { pt: 'Documentos em preparação', en: 'Documents in preparation' },
+  'documents.empty.text': {
+    pt: 'O perfil institucional, certificados, licenças e outros documentos serão disponibilizados nesta página após validação.',
+    en: 'The company profile, certificates, licences and other documents will be available on this page once validated.',
+  },
+  'documents.request': {
+    pt: 'Precisa de um documento que não está listado? Contacte-nos.',
+    en: 'Need a document that is not listed? Contact us.',
+  },
+
   // Validation
   'validation.name': { pt: 'Indique o seu nome.', en: 'Please enter your name.' },
   'validation.email': { pt: 'Indique um email válido.', en: 'Please enter a valid email.' },
@@ -344,7 +562,7 @@ export const translations = {
     pt: 'Indique um telefone válido.',
     en: 'Please enter a valid phone number.',
   },
-  'validation.service': { pt: 'Seleccione uma categoria.', en: 'Please select a category.' },
+  'validation.service': { pt: 'Seleccione um produto.', en: 'Please select a product.' },
   'validation.message': {
     pt: 'A mensagem deve ter pelo menos 20 caracteres.',
     en: 'The message must be at least 20 characters.',

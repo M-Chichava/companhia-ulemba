@@ -6,8 +6,10 @@ import {
   CompanyOverview,
   Differentiators,
   FeaturedAreas,
-  FeaturedProjects,
   FeaturedMaterials,
+  FeaturedProjects,
+  GalleryTeaser,
+  LatestNews,
 } from '@/components/sections/home/HomeSections';
 
 function Home() {
@@ -19,7 +21,9 @@ function Home() {
       <CompanyOverview />
       <FeaturedAreas />
       <FeaturedMaterials />
+      <GalleryTeaser />
       <FeaturedProjects />
+      <LatestNews />
       <Differentiators />
       <ContactCta />
     </>

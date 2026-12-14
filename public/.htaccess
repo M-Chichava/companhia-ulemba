@@ -10,6 +10,12 @@ RewriteRule ^sobre-nos/?$ /about [L,R=301]
 RewriteRule ^areas-de-negocio/?$ /business-areas [L,R=301]
 RewriteRule ^construcao-civil/?$ /construction-materials [L,R=301]
 RewriteRule ^projectos/?$ /projects [L,R=301]
+RewriteRule ^galeria/?$ /gallery [L,R=301]
+RewriteRule ^noticias/?$ /news [L,R=301]
+RewriteRule ^(oportunidades|parcerias)/?$ /opportunities [L,R=301]
+RewriteRule ^concursos/?$ /tenders [L,R=301]
+RewriteRule ^recrutamento/?$ /careers [L,R=301]
+RewriteRule ^documentos/?$ /documents [L,R=301]
 RewriteRule ^contactos/?$ /contact [L,R=301]
 
 # --- Prerendered pages: /about -> about.html ---

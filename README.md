@@ -103,12 +103,19 @@ No component changes are needed for content updates.
 
 | To change…                                                           | Edit                         |
 | -------------------------------------------------------------------- | ---------------------------- |
-| Phone, email, WhatsApp, address, hours, map                          | `src/data/contacts.ts`       |
-| About text, mission, vision, values, QHSE, objectives, legal details | `src/data/company.ts`        |
+| Phone, emails, WhatsApp, address, yard, hours, map                   | `src/data/contacts.ts`       |
+| About text, message, history, MVV, structure, clients, legal details | `src/data/company.ts`        |
 | Business areas (add one = append an object)                          | `src/data/business-areas.ts` |
-| Material categories, supply services, ordering process, gallery      | `src/data/materials.ts`      |
+| Products, capacity, supply services and conditions, ordering process | `src/data/materials.ts`      |
+| Gallery photos and videos                                            | `src/data/gallery.ts`        |
 | Projects and project categories                                      | `src/data/projects.ts`       |
+| News                                                                 | `src/data/news.ts`           |
+| Partnership areas                                                    | `src/data/partnerships.ts`   |
+| Tenders                                                              | `src/data/tenders.ts`        |
+| Job openings, application email                                      | `src/data/careers.ts`        |
+| Downloadable documents (profile, certificates, licences)             | `src/data/documents.ts`      |
 | Page titles and meta descriptions                                    | `src/config/seo.ts`          |
+| Menu structure                                                       | `src/config/navigation.ts`   |
 | Buttons, labels, headings                                            | `src/config/translations.ts` |
 | LinkedIn                                                             | `src/config/social.ts`       |
 
@@ -119,8 +126,22 @@ then add an entry to `projects` in `src/data/projects.ts`. Only `id`, `status`, 
 `description`, `category` and `projectStatus` are required — leave out anything unconfirmed. Delete
 the two `[Exemplo]` entries.
 
+**Adding news, a tender or a job opening**: copy the `[Exemplo]` entry in the file, fill it in,
+set `status: 'published'`, and delete the example. Dates are `YYYY-MM-DD`. Tenders show as closed
+and job openings disappear after their `deadline` (Maputo time). Applications and tender questions
+are sent by email; there is no upload form.
+
+**Adding a document**: put the PDF in `public/files/` (tender documents in `public/files/tenders/`)
+and add an entry in `src/data/documents.ts`. Do not name a folder in `public/` after a page
+(e.g. `public/documents/`): it would clash with the page's URL.
+
+**Adding a video**: put an MP4 (H.264, ideally under ~15 MB) and a WebP still image in
+`public/videos/`, then add an entry to `galleryVideos` in `src/data/gallery.ts`.
+
 **Adding photos**: keep originals in `assets-src/images/`, export web versions as WebP
 (≤1600 px wide, quality ~80) to `public/images/site/`, and reference them with bilingual `alt` text.
+Gallery photos go in `public/images/site/gallery/` with their pixel `width` and `height` (the
+mosaic uses them to size each tile; mark one or two standout photos `large: true`).
 
 ## Deployment
 

@@ -1,4 +1,4 @@
-import { ArrowRight, FolderOpen, PackageSearch } from 'lucide-react';
+import { ArrowRight, FolderOpen, Info, PackageSearch } from 'lucide-react';
 import Seo from '@/components/common/Seo';
 import PageBanner from '@/components/layout/PageBanner';
 import ContactCta from '@/components/sections/ContactCta';
@@ -14,6 +14,8 @@ import SectionHeading from '@/components/ui/SectionHeading';
 import {
   materialCategories,
   materialsMedia,
+  productionCapacity,
+  supplyConditions,
   supplyProcess,
   supplyQuality,
   supplyServices,
@@ -54,7 +56,19 @@ function Materials() {
               title={t('materials.overview.title')}
               description={t('materials.overview.text')}
             />
-            <Reveal delay={150} className="mt-8">
+            <Reveal delay={150} className="mt-8 border border-line bg-surface-2 p-6">
+              <p className="eyebrow text-[10px] text-accent">{t('materials.capacity')}</p>
+              <p className="mt-2 font-display text-3xl font-semibold text-fg sm:text-4xl">
+                {localize(productionCapacity.value)}{' '}
+                <span className="text-lg font-medium text-fg-muted sm:text-xl">
+                  {localize(productionCapacity.label)}
+                </span>
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-fg-subtle">
+                {localize(productionCapacity.note)}
+              </p>
+            </Reveal>
+            <Reveal delay={200} className="mt-8">
               <Button to={QUOTE} icon={ArrowRight}>
                 {t('common.requestQuote')}
               </Button>
@@ -73,17 +87,43 @@ function Materials() {
         />
         <div className="mt-14">
           {categories.length > 0 ? (
-            <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {categories.map((item, i) => (
-                <Reveal as="li" key={item.id} delay={(i % 4) * 80}>
-                  <FeatureCard
-                    icon={item.icon}
-                    index={pad(i + 1)}
-                    title={localize(item.title)}
-                    description={`${localize(item.summary)} ${localize(item.description)}`}
-                  />
-                </Reveal>
-              ))}
+            <ul className="grid gap-6 md:grid-cols-2">
+              {categories.map((item, i) => {
+                const Icon = item.icon;
+                return (
+                  <Reveal as="li" key={item.id} delay={(i % 2) * 100}>
+                    <article className="group relative flex h-full flex-col border border-line bg-surface transition-colors duration-300 hover:border-copper-300">
+                      <span
+                        aria-hidden
+                        className="corner-frame pointer-events-none absolute inset-0 z-10"
+                      />
+                      {item.image && (
+                        <div className="overflow-hidden">
+                          <ImageFrame
+                            image={item.image}
+                            className="aspect-video transition-transform duration-700 group-hover:scale-105 motion-reduce:group-hover:scale-100"
+                          />
+                        </div>
+                      )}
+                      <div className="flex flex-1 flex-col p-7 lg:p-9">
+                        <div className="flex items-center justify-between gap-4">
+                          <span className="flex size-12 items-center justify-center border border-accent-line text-accent">
+                            <Icon aria-hidden className="size-6" strokeWidth={1.5} />
+                          </span>
+                          <span className="font-mono text-xs text-fg-subtle">{pad(i + 1)}</span>
+                        </div>
+                        <h3 className="mt-5 text-2xl font-semibold text-fg">
+                          {localize(item.title)}
+                        </h3>
+                        <p className="mt-1 font-medium text-accent">{localize(item.summary)}</p>
+                        <p className="mt-3 leading-relaxed text-fg-muted">
+                          {localize(item.description)}
+                        </p>
+                      </div>
+                    </article>
+                  </Reveal>
+                );
+              })}
             </ul>
           ) : (
             <EmptyState
@@ -112,6 +152,11 @@ function Materials() {
           <Reveal className="mt-14">
             <Gallery images={materialsMedia.gallery} />
           </Reveal>
+          <Reveal className="mt-10">
+            <Button to={ROUTES.gallery} variant="outline" icon={ArrowRight}>
+              {t('materials.gallery.more')}
+            </Button>
+          </Reveal>
         </Section>
       )}
 
@@ -124,7 +169,7 @@ function Materials() {
             eyebrow={t('materials.services.eyebrow')}
             title={t('materials.services.title')}
           />
-          <ul className="mt-14 grid gap-6 md:grid-cols-3">
+          <ul className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {services.map((item, i) => (
               <Reveal as="li" key={item.id} delay={i * 100}>
                 <FeatureCard
@@ -135,6 +180,13 @@ function Materials() {
               </Reveal>
             ))}
           </ul>
+          <Reveal className="mt-8 flex gap-4 border-l-2 border-copper-400 bg-accent-soft p-6">
+            <Info aria-hidden className="mt-0.5 size-5 shrink-0 text-accent" />
+            <div>
+              <p className="eyebrow text-[10px] text-accent">{t('materials.conditions')}</p>
+              <p className="mt-2 leading-relaxed text-fg-2">{localize(supplyConditions)}</p>
+            </div>
+          </Reveal>
         </Section>
       )}
 

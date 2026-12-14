@@ -13,7 +13,7 @@
  * Chrome: set CHROME_PATH, or a standard install location is used. Without a
  * browser the step is skipped (the site still works as a plain SPA).
  */
-import { existsSync } from 'node:fs';
+import { existsSync, statSync } from 'node:fs';
 import { copyFile, readFile, rm, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import path from 'node:path';
@@ -44,6 +44,8 @@ const MIME = {
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
   '.webp': 'image/webp',
+  '.pdf': 'application/pdf',
+  '.mp4': 'video/mp4',
   '.ico': 'image/x-icon',
   '.webmanifest': 'application/manifest+json',
 };
@@ -66,7 +68,9 @@ const server = createServer(async (req, res) => {
   const url = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   const rel = url.startsWith(BASE) ? url.slice(BASE.length) : url.slice(1);
   const file = path.join(DIST, rel);
-  if (rel && file.startsWith(DIST) && existsSync(file) && !file.endsWith('.html')) {
+  // Only real files are served as-is; directories and app routes get the SPA shell.
+  const isFile = rel && file.startsWith(DIST) && existsSync(file) && statSync(file).isFile();
+  if (isFile && !file.endsWith('.html')) {
     res.writeHead(200, { 'Content-Type': MIME[path.extname(file)] ?? 'application/octet-stream' });
     res.end(await readFile(file));
   } else {

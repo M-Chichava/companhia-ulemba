@@ -7,9 +7,13 @@ import Reveal from '@/components/ui/Reveal';
 import Section from '@/components/ui/Section';
 import SectionHeading from '@/components/ui/SectionHeading';
 import EmptyState from '@/components/sections/EmptyState';
+import NewsCard from '@/components/sections/news/NewsCard';
 import ProjectList from '@/components/sections/projects/ProjectList';
+import Gallery from '@/components/ui/Gallery';
 import { businessAreas } from '@/data/business-areas';
 import { company } from '@/data/company';
+import { galleryImages } from '@/data/gallery';
+import { latestNews } from '@/data/news';
 import { projects } from '@/data/projects';
 import { materialCategories } from '@/data/materials';
 import { useLanguage } from '@/hooks/useLanguage';
@@ -157,6 +161,64 @@ export function FeaturedMaterials() {
   );
 }
 
+export function GalleryTeaser() {
+  const { t } = useLanguage();
+  const images = galleryImages.filter((image) => image.featured).slice(0, 6);
+  if (images.length === 0) return null;
+
+  return (
+    <Section labelledBy="gallery-teaser-title">
+      <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <SectionHeading
+          index="04"
+          id="gallery-teaser-title"
+          eyebrow={t('home.gallery.eyebrow')}
+          title={t('home.gallery.title')}
+        />
+        <Reveal>
+          <Button to={ROUTES.gallery} variant="outline" icon={ArrowRight}>
+            {t('home.gallery.more')}
+          </Button>
+        </Reveal>
+      </div>
+      <Reveal className="mt-14">
+        <Gallery images={images} />
+      </Reveal>
+    </Section>
+  );
+}
+
+export function LatestNews() {
+  const { t } = useLanguage();
+  const items = latestNews().slice(0, 3);
+  if (items.length === 0) return null;
+
+  return (
+    <Section labelledBy="news-teaser-title">
+      <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <SectionHeading
+          index="06"
+          id="news-teaser-title"
+          eyebrow={t('home.news.eyebrow')}
+          title={t('home.news.title')}
+        />
+        <Reveal>
+          <Button to={ROUTES.news} variant="outline" icon={ArrowRight}>
+            {t('common.viewAll')}
+          </Button>
+        </Reveal>
+      </div>
+      <ul className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {items.map((item, i) => (
+          <Reveal as="li" key={item.id} delay={i * 100}>
+            <NewsCard item={item} />
+          </Reveal>
+        ))}
+      </ul>
+    </Section>
+  );
+}
+
 export function FeaturedProjects() {
   const { t } = useLanguage();
   const featured = visible(projects)
@@ -164,10 +226,10 @@ export function FeaturedProjects() {
     .slice(0, 3);
 
   return (
-    <Section labelledBy="projects-title">
+    <Section tone="muted" labelledBy="projects-title">
       <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
         <SectionHeading
-          index="04"
+          index="05"
           id="projects-title"
           eyebrow={t('home.projects.eyebrow')}
           title={t('home.projects.title')}
@@ -203,7 +265,7 @@ export function Differentiators() {
   return (
     <Section tone="dark" labelledBy="values-title">
       <SectionHeading
-        index="05"
+        index="07"
         id="values-title"
         tone="dark"
         eyebrow={t('home.values.eyebrow')}

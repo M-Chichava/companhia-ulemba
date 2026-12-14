@@ -11,9 +11,14 @@ export const contacts: {
   /** Display format, e.g. "+258 84 000 0000". */
   phone: string | null;
   email: string | null;
+  /** Sales address (company profile §13). */
+  commercialEmail: string | null;
   /** Display format; the wa.me link is built from its digits. */
   whatsapp: string | null;
+  /** Head office. */
   address: Localized | null;
+  /** Production yard (company profile). */
+  yard: Localized | null;
   /** Business hours as displayed. */
   hours: Localized | null;
   /** Machine-readable hours, used for the "open now" badge and structured data. */
@@ -28,10 +33,15 @@ export const contacts: {
 } = {
   phone: '+258 87 707 5450',
   email: 'companhiaulemba@gmail.com',
+  commercialEmail: 'comercial@companhiaulemba.co.mz',
   whatsapp: '+258 87 707 5450',
   address: {
     pt: 'Bairro do Zimpeto, Avenida de Moçambique, Km 12, Nº 128 R/C, Cidade de Maputo',
     en: 'Bairro do Zimpeto, Avenida de Moçambique, Km 12, No. 128 Ground Floor, Maputo City',
+  },
+  yard: {
+    pt: 'Vila de Quissico, Distrito de Zavala, Província de Inhambane',
+    en: 'Quissico, Zavala District, Inhambane Province',
   },
   hours: {
     pt: 'Segunda a Sábado, 07:30 – 18:30',

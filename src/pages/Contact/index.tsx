@@ -1,6 +1,6 @@
 import { useEffect, type ReactNode } from 'react';
 import { useLocation, useSearchParams } from 'react-router';
-import { Clock, Mail, MapPin, MapPinned, Navigation, Phone } from 'lucide-react';
+import { Clock, Factory, Mail, MapPin, MapPinned, Navigation, Phone } from 'lucide-react';
 import Seo from '@/components/common/Seo';
 import PageBanner from '@/components/layout/PageBanner';
 import ContactForm from '@/components/sections/contact/ContactForm';
@@ -57,7 +57,7 @@ function Contact() {
   return (
     <>
       <Seo page="contact" />
-      <PageBanner index="05" title={t('nav.contact')} subtitle={t('contact.banner')} />
+      <PageBanner index="12" title={t('nav.contact')} subtitle={t('contact.banner')} />
 
       <Section>
         <div className="grid gap-16 lg:grid-cols-[1fr_1.3fr]">
@@ -97,6 +97,19 @@ function Contact() {
                     <Pending />
                   )}
                 </InfoRow>
+                {contacts.commercialEmail && (
+                  <InfoRow
+                    icon={<Mail aria-hidden className={iconClass} />}
+                    label={t('contact.commercialEmail')}
+                  >
+                    <a
+                      href={`mailto:${contacts.commercialEmail}`}
+                      className="break-all hover:text-accent"
+                    >
+                      {contacts.commercialEmail}
+                    </a>
+                  </InfoRow>
+                )}
                 <InfoRow
                   icon={<MapPin aria-hidden className={iconClass} />}
                   label={t('contact.address')}
@@ -121,6 +134,14 @@ function Contact() {
                     <Pending />
                   )}
                 </InfoRow>
+                {contacts.yard && (
+                  <InfoRow
+                    icon={<Factory aria-hidden className={iconClass} />}
+                    label={t('contact.yard')}
+                  >
+                    {localize(contacts.yard)}
+                  </InfoRow>
+                )}
                 <InfoRow
                   icon={<Clock aria-hidden className={iconClass} />}
                   label={t('contact.hours')}
